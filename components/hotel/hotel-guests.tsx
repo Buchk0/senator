@@ -1,6 +1,10 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { useState } from 'react';
+import { View, StyleSheet, TouchableOpacity, Image as RNImage } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
+import ImageViewing from 'react-native-image-viewing';
+import { ImageViewerHeader } from '@/components/image-viewer-header';
 import { BrandColors } from '@/constants/theme';
 
 const GUEST_PHOTOS = [
@@ -12,11 +16,17 @@ const GUEST_PHOTOS = [
   require('@/assets/images/hotel/guests/6.png'),
 ];
 
+const GUEST_PHOTOS_FOR_VIEWER = GUEST_PHOTOS.map((src) => ({
+  uri: RNImage.resolveAssetSource(src).uri,
+}));
+
 const COLUMNS = 3;
 const GAP = 8;
 
 export function HotelGuests() {
   const { t } = useTranslation();
+  const [viewerIndex, setViewerIndex] = useState(0);
+  const [viewerVisible, setViewerVisible] = useState(false);
 
   const rows: number[][] = [];
   for (let i = 0; i < GUEST_PHOTOS.length; i += COLUMNS) {
@@ -30,7 +40,17 @@ export function HotelGuests() {
         {rows.map((row, rowIndex) => (
           <View key={rowIndex} style={styles.row}>
             {row.map((photo, index) => (
-              <Image key={index} source={photo} style={styles.photo} contentFit="cover" />
+              <TouchableOpacity
+                key={index}
+                style={styles.photoTouch}
+                activeOpacity={0.85}
+                onPress={() => {
+                  setViewerIndex(rowIndex * COLUMNS + index);
+                  setViewerVisible(true);
+                }}
+              >
+                <Image source={photo} style={styles.photo} contentFit="cover" />
+              </TouchableOpacity>
             ))}
             {/* keep the last row aligned to the grid when it is not full */}
             {Array.from({ length: COLUMNS - row.length }).map((_, index) => (
@@ -39,6 +59,14 @@ export function HotelGuests() {
           </View>
         ))}
       </View>
+
+      <ImageViewing
+        images={GUEST_PHOTOS_FOR_VIEWER}
+        imageIndex={viewerIndex}
+        visible={viewerVisible}
+        onRequestClose={() => setViewerVisible(false)}
+        HeaderComponent={() => <ImageViewerHeader onClose={() => setViewerVisible(false)} />}
+      />
     </View>
   );
 }
@@ -58,8 +86,11 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: GAP,
   },
-  photo: {
+  photoTouch: {
     flex: 1,
+  },
+  photo: {
+    width: '100%',
     aspectRatio: 1,
     borderRadius: 18,
   },

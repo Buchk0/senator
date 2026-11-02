@@ -1,7 +1,6 @@
 import { useRef, useState } from 'react';
 import {
   View,
-  Text,
   ScrollView,
   StyleSheet,
   Image,
@@ -11,6 +10,7 @@ import {
   NativeScrollEvent,
   Dimensions,
 } from 'react-native';
+import { Text } from '@/components/ui/text';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { BrandColors } from '@/constants/theme';
 

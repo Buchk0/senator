@@ -1,4 +1,5 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { BlurView } from 'expo-blur';
 import { BrandColors } from '@/constants/theme';
 
@@ -17,7 +18,7 @@ function ActionButton({ label, onPress }: ActionButtonItem) {
     <TouchableOpacity onPress={onPress} style={styles.buttonOuter} activeOpacity={0.8}>
       <View style={styles.buttonBorder}>
         <BlurView intensity={60} tint="dark" style={StyleSheet.absoluteFillObject} />
-        <Text style={styles.buttonText}>{label}</Text>
+        <Text style={styles.buttonText} numberOfLines={2}>{label}</Text>
       </View>
     </TouchableOpacity>
   );
@@ -43,7 +44,8 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   buttonBorder: {
-    height: 48,
+    minHeight: 48,
+    paddingVertical: 6,
     borderRadius: 20,
     borderWidth: 1,
     borderColor: BrandColors.gold,

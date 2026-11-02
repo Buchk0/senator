@@ -1,5 +1,6 @@
 import { ComponentProps } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, ImageBackground, ImageSourcePropType } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, ImageBackground, ImageSourcePropType } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { BlurView } from 'expo-blur';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { BrandColors } from '@/constants/theme';

@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { ScrollView, View, Text, TouchableOpacity, StyleSheet, ImageBackground } from 'react-native';
+import { ScrollView, View, TouchableOpacity, StyleSheet, ImageBackground } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
@@ -57,7 +58,7 @@ export default function HotelTab() {
               activeOpacity={0.7}
               onPress={() => handleTabPress(tab)}
             >
-              <Text style={[styles.tabLabel, activeTab === tab && styles.tabLabelActive]} numberOfLines={1}>{tEn(`hotel.tab_${tab}`)}</Text>
+              <Text style={[styles.tabLabel, activeTab === tab && styles.tabLabelActive]} numberOfLines={1} maxFontSizeMultiplier={1.1}>{tEn(`hotel.tab_${tab}`)}</Text>
             </TouchableOpacity>
           ))}
         </View>

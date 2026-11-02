@@ -1,11 +1,11 @@
 import {
   View,
-  Text,
   Image,
   StyleSheet,
   ImageBackground,
   ScrollView,
 } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
 import { BrandColors } from '@/constants/theme';
@@ -20,7 +20,7 @@ export default function EventsScreen() {
 
   return (
     <View style={styles.root}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
         <ImageBackground
           source={require('@/assets/images/grill-bc.jpg')}
           style={styles.hero}

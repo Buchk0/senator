@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   View,
-  Text,
   Image,
   StyleSheet,
   ImageBackground,
@@ -9,6 +8,7 @@ import {
   TouchableOpacity,
   Dimensions,
 } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { Image as ExpoImage } from 'expo-image';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -34,7 +34,7 @@ export default function PhotosScreen() {
 
   return (
     <View style={styles.root}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
         <ImageBackground
           source={require('@/assets/images/home/background.jpg')}
           style={[styles.hero, { paddingTop: insets.top + 140 }]}

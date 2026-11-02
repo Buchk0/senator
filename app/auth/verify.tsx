@@ -1,7 +1,8 @@
 import { useState } from "react";
 import { confirmationResult, storedPassword, storedName, storedSurname, storedBirthDate, storedPhone } from "@/constants/auth-store";
 import { router } from "expo-router";
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, Pressable, Keyboard, Alert } from "react-native";
+import { View, TextInput, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, Pressable, Keyboard, Alert } from "react-native";
+import { Text } from "@/components/ui/text";
 import { StatusBar } from "expo-status-bar";
 import { BrandColors } from "@/constants/theme";
 import { createUserWithEmailAndPassword } from "firebase/auth";
@@ -69,6 +70,7 @@ export default function Verify() {
 
                 <Text style={styles.label}>Код из SMS</Text>
                 <TextInput
+                    allowFontScaling={false}
                     style={styles.input}
                     value={code}
                     onChangeText={setCode}

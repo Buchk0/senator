@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   View,
-  Text,
   Image,
   StyleSheet,
   ImageBackground,
@@ -10,6 +9,7 @@ import {
   Dimensions,
   Linking,
 } from 'react-native';
+import { Text } from '@/components/ui/text';
 import ImageViewing from 'react-native-image-viewing';
 import { ImageViewerHeader } from '@/components/image-viewer-header';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -58,7 +58,7 @@ export default function ConferenceScreen() {
 
   return (
     <View style={styles.root}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
 
         {/* ─── Hero ─── */}
         <ImageBackground
@@ -92,6 +92,7 @@ export default function ConferenceScreen() {
               activeOpacity={0.8}
             >
               <Text
+                maxFontSizeMultiplier={1.1}
                 style={[
                   styles.tabLabel,
                   tab.label.includes('\n') && styles.tabLabelTwoLines,

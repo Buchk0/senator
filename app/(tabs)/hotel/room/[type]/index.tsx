@@ -1,6 +1,5 @@
 import {
   View,
-  Text,
   ScrollView,
   TouchableOpacity,
   StyleSheet,
@@ -12,6 +11,7 @@ import {
   UIManager,
   Linking,
 } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useLocalSearchParams, router } from 'expo-router';

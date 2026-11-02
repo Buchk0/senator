@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   View,
-  Text,
   Image,
   StyleSheet,
   ImageBackground,
@@ -10,6 +9,7 @@ import {
   Dimensions,
   Linking,
 } from 'react-native';
+import { Text } from '@/components/ui/text';
 import ImageViewing from 'react-native-image-viewing';
 import { ImageViewerHeader } from '@/components/image-viewer-header';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -55,7 +55,7 @@ export default function VipScreen() {
 
   return (
     <View style={styles.root}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
 
         {/* ─── Hero ─── */}
         <ImageBackground
@@ -88,7 +88,7 @@ export default function VipScreen() {
               style={[styles.tabBtn, activeTab === tab.key && styles.tabBtnActive]}
               activeOpacity={0.8}
             >
-              <Text style={[styles.tabLabel, activeTab === tab.key && styles.tabLabelActive]}>
+              <Text style={[styles.tabLabel, activeTab === tab.key && styles.tabLabelActive]} numberOfLines={1} maxFontSizeMultiplier={1.1}>
                 {tab.label}
               </Text>
             </TouchableOpacity>

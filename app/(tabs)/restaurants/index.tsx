@@ -1,12 +1,12 @@
 import {
   View,
-  Text,
   Image,
   TouchableOpacity,
   StyleSheet,
   ImageBackground,
   Dimensions,
 } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { router } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BlurView } from 'expo-blur';

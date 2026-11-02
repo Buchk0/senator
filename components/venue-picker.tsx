@@ -1,4 +1,5 @@
-import { View, Text, Image, Pressable, StyleSheet, ImageBackground, ScrollView } from 'react-native';
+import { View, Image, Pressable, StyleSheet, ImageBackground, ScrollView } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { Image as ExpoImage } from 'expo-image';
 import { BlurView } from 'expo-blur';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';

@@ -1,4 +1,5 @@
-import { View, Text, Image, StyleSheet, ImageBackground, ScrollView } from 'react-native';
+import { View, Image, StyleSheet, ImageBackground, ScrollView } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { router, useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
@@ -16,7 +17,7 @@ export default function VenuePromotionsScreen() {
 
   return (
     <View style={styles.root}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
         <ImageBackground
           source={require('@/assets/images/senator-bc.jpg')}
           style={[styles.hero, { paddingTop: insets.top + 140 }]}

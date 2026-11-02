@@ -33,6 +33,7 @@ export default function HomeScreen() {
   return (
     <View style={styles.background}>
       <ScrollView
+        bounces={false}
         style={styles.scrollView}
         contentContainerStyle={styles.contentContainer}
         showsVerticalScrollIndicator={false}

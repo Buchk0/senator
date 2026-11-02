@@ -1,9 +1,9 @@
 import {
   View,
-  Text,
   StyleSheet,
   Dimensions,
 } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { Image } from 'expo-image';
 import { BrandColors } from '@/constants/theme';
 

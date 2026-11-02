@@ -1,4 +1,5 @@
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Platform } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { Image } from 'expo-image';
@@ -6,6 +7,10 @@ import { router, usePathname } from 'expo-router';
 import { BrandColors } from '@/constants/theme';
 
 const NAV_DARK = '#1a2035';
+const LABEL_MAX_FONT_SCALE = 1;
+// iPhones with a home indicator report a ~34px inset, which left the bar
+// floating too high; this keeps it just clear of the indicator.
+const IOS_HOME_INDICATOR_PADDING = 20;
 
 type TabSpec = {
   key: string;
@@ -40,9 +45,12 @@ export function CustomTabBar(_: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
   const activeKey = getActiveKey(pathname);
+  const paddingBottom = Platform.OS === 'ios' && insets.bottom > 0
+    ? IOS_HOME_INDICATOR_PADDING
+    : insets.bottom + 8;
 
   return (
-    <View style={[styles.container, { paddingBottom: insets.bottom + 8 }]}>
+    <View style={[styles.container, { paddingBottom }]}>
       {TABS.map((tab) => {
         const isFocused = activeKey === tab.key;
         return (
@@ -59,11 +67,11 @@ export function CustomTabBar(_: BottomTabBarProps) {
                 contentFit="contain"
               />
               <View>
-                <Text style={[styles.label, isFocused && styles.labelActive]} numberOfLines={1}>
+                <Text style={[styles.label, isFocused && styles.labelActive]} numberOfLines={1} maxFontSizeMultiplier={LABEL_MAX_FONT_SCALE}>
                   {tab.label}
                 </Text>
                 {tab.subLabel && (
-                  <Text style={[styles.label, isFocused && styles.labelActive]} numberOfLines={1}>
+                  <Text style={[styles.label, isFocused && styles.labelActive]} numberOfLines={1} maxFontSizeMultiplier={LABEL_MAX_FONT_SCALE}>
                     {tab.subLabel}
                   </Text>
                 )}

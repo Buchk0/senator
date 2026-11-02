@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { View, Text, TouchableOpacity, Modal, FlatList, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, Modal, FlatList, StyleSheet } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { BrandColors } from '@/constants/theme';
 
 export interface Country {

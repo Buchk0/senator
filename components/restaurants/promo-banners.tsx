@@ -1,4 +1,5 @@
-import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { View, StyleSheet, Pressable } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { Image, ImageSource } from 'expo-image';
 import { useTranslation } from 'react-i18next';
 import { BrandColors } from '@/constants/theme';
@@ -16,6 +17,7 @@ interface Promo {
 const SENATOR_TINT = 'rgba(96, 80, 70, 0.38)';
 const BALKON_TINT = 'rgba(105, 100, 100, 0.5)';
 const BALKON_BADGE = '#6b1d22';
+const BANNER_MAX_FONT_SCALE = 1.1;
 
 const PROMOS: Record<'senator' | 'balkon', Promo[]> = {
   senator: [
@@ -78,11 +80,11 @@ export function PromoBanners({ restaurant }: PromoBannersProps) {
   return (
     <View style={styles.list}>
       {items.map((item) => {
-        const title = <Text style={styles.title}>{item.title}</Text>;
+        const title = <Text style={styles.title} maxFontSizeMultiplier={BANNER_MAX_FONT_SCALE}>{item.title}</Text>;
         const description = item.description ? (
-          <Text style={styles.description}>{item.description}</Text>
+          <Text style={styles.description} maxFontSizeMultiplier={BANNER_MAX_FONT_SCALE}>{item.description}</Text>
         ) : null;
-        const badge = item.badge ? <Text style={styles.badgeText}>{item.badge}</Text> : null;
+        const badge = item.badge ? <Text style={styles.badgeText} maxFontSizeMultiplier={BANNER_MAX_FONT_SCALE}>{item.badge}</Text> : null;
 
         return (
           <Pressable

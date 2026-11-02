@@ -1,5 +1,6 @@
 import { useState, useRef } from "react";
-import { TextInput, View, Text, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, Pressable, Keyboard, Alert, ScrollView, Modal, ImageBackground, Image } from "react-native";
+import { TextInput, View, TouchableOpacity, StyleSheet, KeyboardAvoidingView, Platform, Pressable, Keyboard, Alert, ScrollView, Modal, ImageBackground, Image } from "react-native";
+import { Text } from "@/components/ui/text";
 import nativeAuth from "@react-native-firebase/auth";
 import { router } from "expo-router";
 import { BrandColors } from "@/constants/theme";
@@ -86,6 +87,7 @@ export default function Reg() {
                         <View style={styles.inputRow}>
                             <MaterialIcons name="person" size={20} color={BrandColors.gold} style={styles.icon} />
                             <TextInput
+                                allowFontScaling={false}
                                 style={styles.input}
                                 value={name}
                                 onChangeText={setName}
@@ -97,6 +99,7 @@ export default function Reg() {
                         <View style={styles.inputRow}>
                             <MaterialIcons name="person-outline" size={20} color={BrandColors.gold} style={styles.icon} />
                             <TextInput
+                                allowFontScaling={false}
                                 style={styles.input}
                                 value={surname}
                                 onChangeText={setSurname}
@@ -172,6 +175,7 @@ export default function Reg() {
                                 closeButtonStyle: { marginRight: 12 },
                                 renderCountryFilter: (filterPropsInner: any) => (
                                     <TextInput
+                                        allowFontScaling={false}
                                         {...filterPropsInner}
                                         placeholder="Enter country name"
                                         placeholderTextColor="rgba(0,0,0,0.5)"
@@ -202,6 +206,7 @@ export default function Reg() {
                         <View style={styles.inputRow}>
                             <MaterialIcons name="lock" size={20} color={BrandColors.gold} style={styles.icon} />
                             <TextInput
+                                allowFontScaling={false}
                                 style={styles.input}
                                 value={password}
                                 onChangeText={setPassword}

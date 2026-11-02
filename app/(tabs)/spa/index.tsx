@@ -1,14 +1,14 @@
 import { useState } from 'react';
 import {
-    View,
-    Text,
-    Image,
-    StyleSheet,
-    ImageBackground,
-    ScrollView,
-    TouchableOpacity,
-    Dimensions,
+  View,
+  Image,
+  StyleSheet,
+  ImageBackground,
+  ScrollView,
+  TouchableOpacity,
+  Dimensions,
 } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ImageViewing from 'react-native-image-viewing';
 import { ImageViewerHeader } from '@/components/image-viewer-header';
@@ -64,7 +64,7 @@ export default function SpaScreen() {
 
     return (
         <View style={styles.root}>
-            <ScrollView showsVerticalScrollIndicator={false} style={{ backgroundColor: BrandColors.white }}>
+            <ScrollView bounces={false} showsVerticalScrollIndicator={false} style={{ backgroundColor: BrandColors.white }}>
 
                 {/* ─── Hero ─── */}
                 <ImageBackground
@@ -97,7 +97,7 @@ export default function SpaScreen() {
                             style={[styles.tabBtn, activeTab === tab.key && styles.tabBtnActive]}
                             activeOpacity={0.8}
                         >
-                            <Text style={[styles.tabLabel, activeTab === tab.key && styles.tabLabelActive]}>
+                            <Text style={[styles.tabLabel, activeTab === tab.key && styles.tabLabelActive]} numberOfLines={1} maxFontSizeMultiplier={1.1}>
                                 {tab.label}
                             </Text>
                         </TouchableOpacity>
@@ -134,7 +134,7 @@ export default function SpaScreen() {
                                     <View style={styles.featureIconWrap}>
                                         <MaterialIcons name="star-border" size={15} color={BrandColors.navy} />
                                     </View>
-                                    <Text style={styles.featureTitle} numberOfLines={2}>{t(`spa.features.${feature}`)}</Text>
+                                    <Text style={styles.featureTitle} numberOfLines={2} maxFontSizeMultiplier={1}>{t(`spa.features.${feature}`)}</Text>
                                 </View>
                             ))}
                         </View>

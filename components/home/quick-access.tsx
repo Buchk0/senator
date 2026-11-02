@@ -1,5 +1,6 @@
 import { ComponentProps } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { BlurView } from 'expo-blur';
 import { Image, ImageSource } from 'expo-image';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
@@ -23,6 +24,7 @@ export interface QuickAccessProps {
 }
 
 const COLUMNS = 3;
+const LABEL_MAX_FONT_SCALE = 1.1;
 
 function ItemIcon({ item, size }: { item: QuickAccessItem; size: number }) {
   if (item.iconSource) {
@@ -58,7 +60,7 @@ export function QuickAccess({ items, wideItems = [] }: QuickAccessProps) {
             >
               <BlurView intensity={60} tint="dark" style={StyleSheet.absoluteFillObject} />
               <ItemIcon item={item} size={36} />
-              <Text style={styles.label}>{item.label}</Text>
+              <Text style={styles.label} maxFontSizeMultiplier={LABEL_MAX_FONT_SCALE}>{item.label}</Text>
             </TouchableOpacity>
           ))}
         </View>
@@ -78,7 +80,7 @@ export function QuickAccess({ items, wideItems = [] }: QuickAccessProps) {
               <BlurView intensity={60} tint="dark" style={StyleSheet.absoluteFillObject} />
               <View style={styles.wideGoldTint} />
               <ItemIcon item={item} size={32} />
-              <Text style={[styles.label, styles.wideLabel]}>{item.label}</Text>
+              <Text style={[styles.label, styles.wideLabel]} maxFontSizeMultiplier={LABEL_MAX_FONT_SCALE}>{item.label}</Text>
             </TouchableOpacity>
           ))}
         </View>
@@ -108,10 +110,12 @@ const styles = StyleSheet.create({
   tile: {
     ...tileBase,
     flex: 1,
-    height: 100,
+    // minHeight, not height: tiles in a row stay equal and grow with larger system text
+    minHeight: 100,
     paddingHorizontal: 4,
     // Top-anchored (not centered) so one- and two-line labels start on the same line
     paddingTop: 14,
+    paddingBottom: 10,
     alignItems: 'center',
     justifyContent: 'flex-start',
     gap: 8,
@@ -122,8 +126,9 @@ const styles = StyleSheet.create({
   wideTile: {
     ...tileBase,
     flex: 1,
-    height: 62,
+    minHeight: 62,
     paddingHorizontal: 14,
+    paddingVertical: 8,
     flexDirection: 'row',
     alignItems: 'center',
     gap: 10,

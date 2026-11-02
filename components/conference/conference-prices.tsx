@@ -1,4 +1,5 @@
-import { View, Text, StyleSheet } from 'react-native';
+import { View, StyleSheet } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { useTranslation } from 'react-i18next';
 
 interface PriceRow {
@@ -48,14 +49,8 @@ export function ConferencePrices() {
             {row.times.map((time) => {
               const label = row.literalTimes ? time : tp(time);
               return (
-                // Shrink instead of breaking a word (e.g. "дополнительный") across lines
-                <Text
-                  key={time}
-                  style={styles.time}
-                  numberOfLines={label.split('\n').length}
-                  adjustsFontSizeToFit
-                  minimumFontScale={0.8}
-                >
+                // Limited so "дополнительный" isn't broken mid-word
+                <Text key={time} style={styles.time} maxFontSizeMultiplier={1.1}>
                   {label}
                 </Text>
               );

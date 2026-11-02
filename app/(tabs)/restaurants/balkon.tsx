@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   View,
-  Text,
   Image,
   StyleSheet,
   ImageBackground,
@@ -10,6 +9,7 @@ import {
   Dimensions,
   Linking,
 } from 'react-native';
+import { Text } from '@/components/ui/text';
 import { Image as ExpoImage } from 'expo-image';
 import ImageViewing from 'react-native-image-viewing';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -29,9 +29,7 @@ const NAV_DARK = '#1a2035';
 
 const PHOTO_GAP = 8;
 const PHOTO_H_PAD = 16;
-// Divide by ~3.3 instead of 3 so a sliver of the next photo peeks in,
-// signalling that the row scrolls horizontally.
-const PHOTO_SIZE = (SCREEN_WIDTH - PHOTO_H_PAD * 2 - PHOTO_GAP * 2) / 3.3;
+const PHOTO_SIZE = (SCREEN_WIDTH - PHOTO_H_PAD * 2 - PHOTO_GAP) / 2;
 
 
 
@@ -51,7 +49,7 @@ export default function BalkonScreen() {
   const menuForViewer = menuPages.map((p) => ({ uri: p.imageUrl }));
 
   // null = nothing picked yet, only the two menu buttons are shown
-  const [menuMode, setMenuMode] = useState<MenuMode | null>(null);
+  const [menuMode, setMenuMode] = useState<MenuMode | null>('photo');
 
   const TABS: { key: TabKey; label: string }[] = [
     { key: 'info',   label: tEn('restaurants.tab_info') },
@@ -71,7 +69,7 @@ export default function BalkonScreen() {
 
   return (
     <View style={styles.root}>
-      <ScrollView showsVerticalScrollIndicator={false}>
+      <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
 
         {/* ─── Hero ─── */}
         <ImageBackground
@@ -105,6 +103,7 @@ export default function BalkonScreen() {
               activeOpacity={0.8}
             >
               <Text
+                maxFontSizeMultiplier={1.1}
                 style={[
                   styles.tabLabel,
                   tab.label.includes('\n') && styles.tabLabelTwoLines,
@@ -165,11 +164,7 @@ export default function BalkonScreen() {
 
         {/* ─── Photos ─── */}
         {activeTab === 'photos' && (
-          <ScrollView
-            horizontal
-            showsHorizontalScrollIndicator={false}
-            contentContainerStyle={styles.photosWrap}
-          >
+          <View style={styles.photosWrap}>
             {photos.map((p, i) => (
               <TouchableOpacity
                 key={p.id}
@@ -184,7 +179,7 @@ export default function BalkonScreen() {
                 />
               </TouchableOpacity>
             ))}
-          </ScrollView>
+          </View>
         )}
 
         {/* ─── Events ─── */}
@@ -351,10 +346,10 @@ const styles = StyleSheet.create({
   /* ── Photos ── */
   photosWrap: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: PHOTO_GAP,
     paddingHorizontal: PHOTO_H_PAD,
     paddingTop: 20,
-    paddingBottom: 20,
   },
   photo: {
     width: PHOTO_SIZE,

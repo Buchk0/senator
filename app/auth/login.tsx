@@ -1,5 +1,6 @@
 import { useRef, useState } from "react";
-import { View, Text, TextInput, TouchableOpacity, StyleSheet, ImageBackground, Image, Alert, Pressable, Keyboard } from "react-native";
+import { View, TextInput, TouchableOpacity, StyleSheet, ImageBackground, Image, Alert, Pressable, Keyboard } from "react-native";
+import { Text } from "@/components/ui/text";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "@/constants/firebase";
 import { router } from "expo-router";
@@ -89,6 +90,7 @@ export default function Login() {
                             closeButtonStyle: { marginRight: 12 },
                             renderCountryFilter: (filterPropsInner: any) => (
                                 <TextInput
+                                    allowFontScaling={false}
                                     {...filterPropsInner}
                                     placeholder="Enter country name"
                                     placeholderTextColor="rgba(0,0,0,0.5)"
@@ -115,6 +117,7 @@ export default function Login() {
                     <View style={styles.inputRow}>
                         <MaterialIcons name="lock" size={20} color={BrandColors.gold} style={styles.icon} />
                         <TextInput
+                            allowFontScaling={false}
                             style={styles.input}
                             value={password}
                             onChangeText={setPassword}
