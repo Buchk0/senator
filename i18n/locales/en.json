@@ -24,7 +24,15 @@
   "photos": {
     "title": "Photo Reports",
     "subtitle": "Moments from our restaurants and spaces",
-    "empty": "No photos yet"
+    "empty": "No photos yet",
+    "albums": {
+      "senator_tasting": "Tasting evenings",
+      "senator_gastro": "Gastronomic dinners",
+      "senator_holidays": "Festive evenings",
+      "senator_miss_qaragandy": "Afterparty Miss Qaragandy 2026",
+      "balkon_wine_casino": "Wine casino",
+      "balkon_holidays": "Festive evenings"
+    }
   },
   "home": {
     "hero_title": "Comfortable rest and delicious evenings - in one place",
@@ -119,6 +127,8 @@
       "description": "Spend an unforgettable evening at Hotel & Restaurant SENATOR"
     },
     "famous_guests_title": "Famous Guests",
+    "famous_guests_show_all": "Show all ({{count}})",
+    "famous_guests_show_less": "Show less",
     "prices": {
       "category": "Room category",
       "cost": "Price (KZT)",

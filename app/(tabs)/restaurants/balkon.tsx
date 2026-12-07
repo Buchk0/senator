@@ -18,7 +18,7 @@ import { BrandColors } from '@/constants/theme';
 import { useTranslation } from 'react-i18next';
 import { BackButton } from '@/components/navigation/back-button';
 import { useContactActions } from '@/hooks/use-contact-actions';
-import { useRestaurantPhotos } from '@/hooks/use-restaurant-photos';
+import { useRestaurantGallery } from '@/hooks/use-restaurant-photos';
 import { useMenu } from '@/hooks/use-menu';
 import { ImageViewerHeader } from '@/components/image-viewer-header';
 import { PromoBanners } from '@/components/restaurants/promo-banners';
@@ -43,8 +43,8 @@ export default function BalkonScreen() {
   const tEn = i18n.getFixedT('en');
   const [activeTab, setActiveTab] = useState<TabKey>('menu');
   const { showContactAlert } = useContactActions();
-  const { photos } = useRestaurantPhotos('Balkon');
-  const photosForViewer = photos.map((p) => ({ uri: p.imageUrl }));
+  const { items: photos } = useRestaurantGallery('Balkon');
+  const photosForViewer = photos.map((p) => ({ uri: p.uri }));
   const { pages: menuPages } = useMenu('Balkon');
   const menuForViewer = menuPages.map((p) => ({ uri: p.imageUrl }));
 
@@ -167,12 +167,12 @@ export default function BalkonScreen() {
           <View style={styles.photosWrap}>
             {photos.map((p, i) => (
               <TouchableOpacity
-                key={p.id}
+                key={p.key}
                 activeOpacity={0.85}
                 onPress={() => openViewer(photosForViewer, i)}
               >
                 <ExpoImage
-                  source={{ uri: p.imageUrl }} cachePolicy="memory-disk"
+                  source={p.source} cachePolicy="memory-disk"
                   style={styles.photo}
                   contentFit="cover"
                   transition={200}

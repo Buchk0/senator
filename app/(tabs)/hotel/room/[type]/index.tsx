@@ -22,6 +22,7 @@ import { BackButton } from '@/components/navigation/back-button';
 import { useContactActions } from '@/hooks/use-contact-actions';
 import ImageViewing from 'react-native-image-viewing';
 import { ImageViewerHeader } from '@/components/image-viewer-header';
+import { resolveAssetUri } from '@/utils/resolve-asset-uri';
 
 if (Platform.OS === 'android' && UIManager.setLayoutAnimationEnabledExperimental) {
   UIManager.setLayoutAnimationEnabledExperimental(true);
@@ -51,7 +52,7 @@ export default function RoomCategoryScreen() {
   };
 
   const openViewer = (gallery: any[], index: number) => {
-    setViewerImages(gallery.map((img) => ({ uri: Image.resolveAssetSource(img).uri })));
+    setViewerImages(gallery.map((img) => ({ uri: resolveAssetUri(img) ?? '' })));
     setViewerIndex(index);
     setViewerVisible(true);
   };

@@ -1,6 +1,7 @@
+import { Platform } from 'react-native';
 import { initializeApp } from 'firebase/app';
 // @ts-ignore - getReactNativePersistence is exported but not in older type defs
-import { initializeAuth, getReactNativePersistence } from 'firebase/auth';
+import { initializeAuth, getReactNativePersistence, browserLocalPersistence } from 'firebase/auth';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { getFirestore } from 'firebase/firestore';
 
@@ -16,6 +17,9 @@ export const firebaseConfig = {
 
 const app = initializeApp(firebaseConfig);
 export const auth = initializeAuth(app, {
-        persistence: getReactNativePersistence(AsyncStorage),
+        persistence:
+                Platform.OS === 'web'
+                        ? browserLocalPersistence
+                        : getReactNativePersistence(AsyncStorage),
 });
 export const db = getFirestore(app);

@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { collection, getDocs, orderBy, query, where } from 'firebase/firestore';
 import { db } from '@/constants/firebase';
 import { contentCache } from '@/utils/content-cache';
+import { resolveAssetUri } from '@/utils/resolve-asset-uri';
+import { LOCAL_RESTAURANT_PHOTOS } from '@/constants/local-photos';
 
 export type PhotoRestaurant = 'Senator' | 'Balkon';
 
@@ -78,4 +80,29 @@ export function useRestaurantPhotos(restaurant: PhotoRestaurant) {
   }, [restaurant]);
 
   return { photos, loading };
+}
+
+export interface GalleryItem {
+  key: string;
+  /** Pass straight to expo-image `source`. */
+  source: { uri: string } | number;
+  /** URI for react-native-image-viewing. */
+  uri: string;
+}
+
+/** Remote (Firestore) restaurant photos first, then the photos bundled with the app. */
+export function useRestaurantGallery(restaurant: PhotoRestaurant) {
+  const { photos, loading } = useRestaurantPhotos(restaurant);
+  const items = useMemo<GalleryItem[]>(
+    () => [
+      ...photos.map((p) => ({ key: p.id, source: { uri: p.imageUrl }, uri: p.imageUrl })),
+      ...LOCAL_RESTAURANT_PHOTOS[restaurant].map((src, i) => ({
+        key: `local-${i}`,
+        source: src,
+        uri: resolveAssetUri(src) ?? '',
+      })),
+    ],
+    [photos, restaurant],
+  );
+  return { items, loading };
 }

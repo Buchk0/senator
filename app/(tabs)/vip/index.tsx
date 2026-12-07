@@ -12,6 +12,7 @@ import {
 import { Text } from '@/components/ui/text';
 import ImageViewing from 'react-native-image-viewing';
 import { ImageViewerHeader } from '@/components/image-viewer-header';
+import { resolveAssetUri } from '@/utils/resolve-asset-uri';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BrandColors } from '@/constants/theme';
 import { useTranslation } from 'react-i18next';
@@ -30,10 +31,12 @@ const PHOTOS = [
   require('@/assets/images/vip/vip-photo-1.jpg'),
   require('@/assets/images/vip/vip-photo-2.jpg'),
   require('@/assets/images/vip/vip-photo-3.jpg'),
+  require('@/assets/images/vip/vip-photo-4.jpg'),
+  require('@/assets/images/vip/vip-photo-5.jpg'),
 ];
 
 const PHOTOS_FOR_VIEWER = PHOTOS.map((src) => ({
-  uri: Image.resolveAssetSource(src).uri,
+  uri: resolveAssetUri(src),
 }));
 
 type TabKey = 'photos' | 'info';

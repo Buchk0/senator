@@ -24,7 +24,15 @@
   "photos": {
     "title": "Фотоотчёты",
     "subtitle": "Моменты из наших ресторанов и пространств",
-    "empty": "Фотографий пока нет"
+    "empty": "Фотографий пока нет",
+    "albums": {
+      "senator_tasting": "Дегустационные вечера",
+      "senator_gastro": "Гастрономические ужины",
+      "senator_holidays": "Праздничные вечера",
+      "senator_miss_qaragandy": "Afterparty Miss Qaragandy 2026",
+      "balkon_wine_casino": "Винное казино",
+      "balkon_holidays": "Праздничные вечера"
+    }
   },
   "home": {
     "hero_title": "SENATOR - отель\nв центре событий!",
@@ -119,6 +127,8 @@
       "description": "Проведите запоминающийся вечер в Hotel & Restaurant SENATOR"
     },
     "famous_guests_title": "Знаменитые Гости",
+    "famous_guests_show_all": "Показать все ({{count}})",
+    "famous_guests_show_less": "Свернуть",
     "prices": {
       "category": "Категория номера",
       "cost": "Стоимость (тг.)",

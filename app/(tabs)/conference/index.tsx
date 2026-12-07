@@ -19,6 +19,7 @@ import { BackButton } from '@/components/navigation/back-button';
 import { useContactActions } from '@/hooks/use-contact-actions';
 import { ConferencePrices } from '@/components/conference/conference-prices';
 import { ConferenceMenu } from '@/components/conference/conference-menu';
+import { resolveAssetUri } from '@/utils/resolve-asset-uri';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
@@ -31,10 +32,12 @@ const PHOTO_SIZE = (SCREEN_WIDTH - PHOTO_H_PAD * 2 - PHOTO_GAP) / 2;
 const PHOTOS = [
   require('@/assets/images/conference/conference-photo-1.jpg'),
   require('@/assets/images/conference/conference-photo-2.jpg'),
+  require('@/assets/images/conference/conference-photo-3.jpg'),
+  require('@/assets/images/conference/conference-photo-4.jpg'),
 ];
 
 const PHOTOS_FOR_VIEWER = PHOTOS.map((src) => ({
-  uri: Image.resolveAssetSource(src).uri,
+  uri: resolveAssetUri(src),
 }));
 
 type TabKey = 'info' | 'photos' | 'coffee' | 'lunch';

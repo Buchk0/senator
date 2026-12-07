@@ -17,6 +17,12 @@ import { ImageViewerHeader } from '@/components/image-viewer-header';
 import { BrandColors } from '@/constants/theme';
 import { BackButton } from '@/components/navigation/back-button';
 import { useGallery } from '@/hooks/use-gallery';
+import { PHOTO_REPORT_ALBUMS } from '@/constants/local-photos';
+import { resolveAssetUri } from '@/utils/resolve-asset-uri';
+
+const ALBUMS_FOR_VIEWER = PHOTO_REPORT_ALBUMS.map((album) =>
+  album.photos.map((src) => ({ uri: resolveAssetUri(src) ?? '' })),
+);
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 const H_PADDING = 12;
@@ -29,7 +35,13 @@ export default function PhotosScreen() {
   const { t } = useTranslation();
   const { photos } = useGallery();
   const photosForViewer = photos.map((p) => ({ uri: p.imageUrl }));
+  const [viewerImages, setViewerImages] = useState<{ uri: string }[]>([]);
   const [viewerIndex, setViewerIndex] = useState(0);
+  const openViewer = (images: { uri: string }[], index: number) => {
+    setViewerImages(images);
+    setViewerIndex(index);
+    setViewerVisible(true);
+  };
   const [viewerVisible, setViewerVisible] = useState(false);
 
   return (
@@ -57,7 +69,7 @@ export default function PhotosScreen() {
             <TouchableOpacity
               key={p.id}
               activeOpacity={0.85}
-              onPress={() => { setViewerIndex(i); setViewerVisible(true); }}
+              onPress={() => openViewer(photosForViewer, i)}
               style={styles.photoTouch}
             >
               <ExpoImage
@@ -70,17 +82,31 @@ export default function PhotosScreen() {
           ))}
         </View>
 
-        {photos.length === 0 && (
-          <View style={styles.emptyWrap}>
-            <Text style={styles.emptyText}>{t('photos.empty')}</Text>
+        {PHOTO_REPORT_ALBUMS.map((album, albumIndex) => (
+          <View key={album.key}>
+            <Text style={styles.albumTitle}>
+              {album.restaurant} · {t(`photos.albums.${album.titleKey}`)}
+            </Text>
+            <View style={styles.albumGrid}>
+              {album.photos.map((src, i) => (
+                <TouchableOpacity
+                  key={i}
+                  activeOpacity={0.85}
+                  onPress={() => openViewer(ALBUMS_FOR_VIEWER[albumIndex], i)}
+                  style={styles.photoTouch}
+                >
+                  <ExpoImage source={src} style={styles.photo} contentFit="cover" transition={200} />
+                </TouchableOpacity>
+              ))}
+            </View>
           </View>
-        )}
+        ))}
 
         <View style={{ height: 40 }} />
       </ScrollView>
 
       <ImageViewing
-        images={photosForViewer}
+        images={viewerImages}
         imageIndex={viewerIndex}
         visible={viewerVisible}
         onRequestClose={() => setViewerVisible(false)}
@@ -143,6 +169,20 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
     backgroundColor: '#eee',
+  },
+  albumTitle: {
+    color: BrandColors.gold,
+    fontSize: 15,
+    fontWeight: '600',
+    paddingHorizontal: 16,
+    paddingTop: 28,
+    paddingBottom: 12,
+  },
+  albumGrid: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    paddingHorizontal: H_PADDING,
+    gap: GAP,
   },
   emptyWrap: {
     paddingVertical: 80,

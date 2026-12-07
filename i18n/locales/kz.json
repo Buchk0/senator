@@ -24,7 +24,15 @@
   "photos": {
     "title": "Фотосуреттер",
     "subtitle": "Біздің мейрамханалардан және кеңістіктерден сәттер",
-    "empty": "Әзірге фото жоқ"
+    "empty": "Әзірге фото жоқ",
+    "albums": {
+      "senator_tasting": "Дәм тату кештері",
+      "senator_gastro": "Гастрономиялық кештер",
+      "senator_holidays": "Мерекелік кештер",
+      "senator_miss_qaragandy": "Afterparty Miss Qaragandy 2026",
+      "balkon_wine_casino": "Шарап казиносы",
+      "balkon_holidays": "Мерекелік кештер"
+    }
   },
   "home": {
     "hero_title": "Жайлы демалыс және дәмді кештер — бір жерде",
@@ -119,6 +127,8 @@
       "description": "Hotel & Restaurant SENATOR-да есте қаларлық кеш өткізіңіз"
     },
     "famous_guests_title": "Атақты қонақтар",
+    "famous_guests_show_all": "Барлығын көрсету ({{count}})",
+    "famous_guests_show_less": "Жасыру",
     "prices": {
       "category": "Бөлме санаты",
       "cost": "Құны (тг.)",

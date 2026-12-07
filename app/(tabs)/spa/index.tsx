@@ -12,6 +12,7 @@ import { Text } from '@/components/ui/text';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import ImageViewing from 'react-native-image-viewing';
 import { ImageViewerHeader } from '@/components/image-viewer-header';
+import { resolveAssetUri } from '@/utils/resolve-asset-uri';
 import { BrandColors } from '@/constants/theme';
 import { useTranslation } from 'react-i18next';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
@@ -32,10 +33,13 @@ const SPA_PHOTOS = [
     require('@/assets/images/spa/spa-photo-3.jpg'),
     require('@/assets/images/spa/spa-photo-4.jpg'),
     require('@/assets/images/spa/spa-photo-5.jpg'),
+    require('@/assets/images/spa/spa-photo-6.jpg'),
+    require('@/assets/images/spa/spa-photo-7.jpg'),
+    require('@/assets/images/spa/spa-photo-8.jpg'),
 ];
 
 const SPA_PHOTOS_FOR_VIEWER = SPA_PHOTOS.map((src) => ({
-    uri: Image.resolveAssetSource(src).uri,
+    uri: resolveAssetUri(src),
 }));
 
 const PRICE_REGULAR = '40 000 ₸';
