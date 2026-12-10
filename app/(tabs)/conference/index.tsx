@@ -25,9 +25,10 @@ const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 const NAV_DARK = '#1a2035';
 
-const PHOTO_GAP = 8;
+const PHOTO_GAP = 12;
 const PHOTO_H_PAD = 16;
-const PHOTO_SIZE = (SCREEN_WIDTH - PHOTO_H_PAD * 2 - PHOTO_GAP) / 2;
+// Photos are stacked vertically, full content width.
+const PHOTO_WIDTH = SCREEN_WIDTH - PHOTO_H_PAD * 2;
 
 const PHOTOS = [
   require('@/assets/images/conference/conference-photo-1.jpg'),
@@ -243,15 +244,14 @@ const styles = StyleSheet.create({
 
   /* ── Photos ── */
   photosWrap: {
-    flexDirection: 'row',
     gap: PHOTO_GAP,
     paddingHorizontal: PHOTO_H_PAD,
     paddingTop: 20,
     paddingBottom: 20,
   },
   photo: {
-    width: PHOTO_SIZE,
-    height: PHOTO_SIZE,
+    width: PHOTO_WIDTH,
+    aspectRatio: 3 / 2,
     borderRadius: 12,
   },
 

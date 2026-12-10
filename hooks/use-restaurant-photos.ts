@@ -90,17 +90,20 @@ export interface GalleryItem {
   uri: string;
 }
 
-/** Remote (Firestore) restaurant photos first, then the photos bundled with the app. */
+/**
+ * Photos bundled with the app (new 1600px shoot) first, then remote (Firestore)
+ * restaurant photos, which are mostly older 682x410 uploads and look soft.
+ */
 export function useRestaurantGallery(restaurant: PhotoRestaurant) {
   const { photos, loading } = useRestaurantPhotos(restaurant);
   const items = useMemo<GalleryItem[]>(
     () => [
-      ...photos.map((p) => ({ key: p.id, source: { uri: p.imageUrl }, uri: p.imageUrl })),
       ...LOCAL_RESTAURANT_PHOTOS[restaurant].map((src, i) => ({
         key: `local-${i}`,
         source: src,
         uri: resolveAssetUri(src) ?? '',
       })),
+      ...photos.map((p) => ({ key: p.id, source: { uri: p.imageUrl }, uri: p.imageUrl })),
     ],
     [photos, restaurant],
   );
