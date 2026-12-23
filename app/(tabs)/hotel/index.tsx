@@ -130,9 +130,9 @@ export default function HotelTab() {
           <TouchableOpacity
             style={styles.reserveBtn}
             activeOpacity={0.85}
-            onPress={() => showContactAlert(t('conference.book_btn'))}
+            onPress={() => showContactAlert(t('hotel.book_tariff_btn'))}
           >
-            <Text style={styles.reserveText}>{t('conference.book_btn')}</Text>
+            <Text style={styles.reserveText}>{t('hotel.book_tariff_btn')}</Text>
           </TouchableOpacity>
         </View>
       )}

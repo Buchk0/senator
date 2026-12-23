@@ -17,9 +17,13 @@ import { router } from 'expo-router';
 import { BrandColors } from '@/constants/theme';
 import { useTranslation } from 'react-i18next';
 import { BackButton } from '@/components/navigation/back-button';
-import { useContactActions } from '@/hooks/use-contact-actions';
+import { BALKON_CONTACT, useContactActions } from '@/hooks/use-contact-actions';
+import { BalkonFeatures } from '@/components/restaurants/balkon-features';
+import { TextMenu } from '@/components/restaurants/text-menu';
+import { BALKON_MENU, BALKON_SERVICE_NOTE } from '@/constants/balkon-menu';
+import { BALKON_PHOTO_MENU } from '@/constants/balkon-photo-menu';
+import { resolveAssetUri } from '@/utils/resolve-asset-uri';
 import { useRestaurantGallery } from '@/hooks/use-restaurant-photos';
-import { useMenu } from '@/hooks/use-menu';
 import { ImageViewerHeader } from '@/components/image-viewer-header';
 import { PromoBanners } from '@/components/restaurants/promo-banners';
 
@@ -30,6 +34,10 @@ const NAV_DARK = '#1a2035';
 const PHOTO_GAP = 8;
 const PHOTO_H_PAD = 16;
 const PHOTO_SIZE = (SCREEN_WIDTH - PHOTO_H_PAD * 2 - PHOTO_GAP) / 2;
+
+// Photo menu pages are rendered in batches: all 80 full-width pages at once
+// would hold several hundred MB of decoded images in memory.
+const PHOTO_MENU_BATCH = 10;
 
 
 
@@ -45,8 +53,8 @@ export default function BalkonScreen() {
   const { showContactAlert } = useContactActions();
   const { items: photos } = useRestaurantGallery('Balkon');
   const photosForViewer = photos.map((p) => ({ uri: p.uri }));
-  const { pages: menuPages } = useMenu('Balkon');
-  const menuForViewer = menuPages.map((p) => ({ uri: p.imageUrl }));
+  const [photoMenuCount, setPhotoMenuCount] = useState(PHOTO_MENU_BATCH);
+  const menuForViewer = BALKON_PHOTO_MENU.map((src) => ({ uri: resolveAssetUri(src) ?? '' }));
 
   // null = nothing picked yet, only the two menu buttons are shown
   const [menuMode, setMenuMode] = useState<MenuMode | null>('photo');
@@ -134,23 +142,35 @@ export default function BalkonScreen() {
           </View>
         )}
 
-        {/* TODO: content for the text menu (menuMode === 'text') is not defined yet */}
+        {activeTab === 'menu' && menuMode === 'text' && (
+          <TextMenu sections={BALKON_MENU} serviceNote={BALKON_SERVICE_NOTE} />
+        )}
+
         {activeTab === 'menu' && menuMode === 'photo' && (
           <View style={styles.menuWrap}>
-            {menuPages.map((p, i) => (
+            {BALKON_PHOTO_MENU.slice(0, photoMenuCount).map((src, i) => (
               <TouchableOpacity
-                key={p.id}
+                key={i}
                 activeOpacity={0.9}
                 onPress={() => openViewer(menuForViewer, i)}
               >
                 <ExpoImage
-                  source={{ uri: p.imageUrl }} cachePolicy="memory-disk"
+                  source={src}
                   style={styles.menuImage}
                   contentFit="contain"
                   transition={200}
                 />
               </TouchableOpacity>
             ))}
+            {photoMenuCount < BALKON_PHOTO_MENU.length && (
+              <TouchableOpacity
+                style={styles.showMoreBtn}
+                activeOpacity={0.8}
+                onPress={() => setPhotoMenuCount((n) => n + PHOTO_MENU_BATCH)}
+              >
+                <Text style={styles.showMoreText}>{t('restaurants.menu_show_more')}</Text>
+              </TouchableOpacity>
+            )}
           </View>
         )}
 
@@ -195,13 +215,14 @@ export default function BalkonScreen() {
               <View style={styles.scheduleDivider} />
               <View style={styles.scheduleRow}>
                 <Text style={styles.scheduleDay}>{t('restaurants.hours_weekdays')}</Text>
-                <Text style={styles.scheduleTime}>12:00 – 23:00</Text>
+                <Text style={styles.scheduleTime}>12:00 – 00:00</Text>
               </View>
               <View style={[styles.scheduleRow, { marginBottom: 0 }]}>
                 <Text style={styles.scheduleDay}>{t('restaurants.hours_weekend')}</Text>
-                <Text style={styles.scheduleTime}>12:00 – 00:00</Text>
+                <Text style={styles.scheduleTime}>12:00 – 02:00</Text>
               </View>
             </View>
+            <BalkonFeatures />
           </View>
         )}
 
@@ -210,7 +231,7 @@ export default function BalkonScreen() {
 
       {/* ─── Sticky Reservation Button ─── */}
       <View style={styles.reserveBar}>
-        <TouchableOpacity style={styles.reserveBtn} activeOpacity={0.85} onPress={() => showContactAlert(t('restaurants.book_table'))}>
+        <TouchableOpacity style={styles.reserveBtn} activeOpacity={0.85} onPress={() => showContactAlert(t('restaurants.book_table'), BALKON_CONTACT)}>
           <Text style={styles.reserveText}>{t('restaurants.book_table')}</Text>
         </TouchableOpacity>
         <TouchableOpacity
@@ -339,8 +360,24 @@ const styles = StyleSheet.create({
   },
   menuImage: {
     width: SCREEN_WIDTH,
-    height: SCREEN_WIDTH * 1.7,
+    // Pages of the photo menu PDF (538 x 850)
+    aspectRatio: 538 / 850,
     backgroundColor: '#eee',
+  },
+  showMoreBtn: {
+    marginHorizontal: 16,
+    marginTop: 16,
+    height: 48,
+    borderRadius: 12,
+    borderWidth: 1,
+    borderColor: BrandColors.gold,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  showMoreText: {
+    fontSize: 14,
+    fontWeight: '600',
+    color: BrandColors.gold,
   },
 
   /* ── Photos ── */

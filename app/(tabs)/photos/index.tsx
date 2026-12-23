@@ -1,4 +1,3 @@
-import { useState } from 'react';
 import {
   View,
   Image,
@@ -6,43 +5,22 @@ import {
   ImageBackground,
   ScrollView,
   TouchableOpacity,
-  Dimensions,
 } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { Image as ExpoImage } from 'expo-image';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTranslation } from 'react-i18next';
-import ImageViewing from 'react-native-image-viewing';
-import { ImageViewerHeader } from '@/components/image-viewer-header';
+import { router } from 'expo-router';
+import MaterialIcons from '@expo/vector-icons/MaterialIcons';
 import { BrandColors } from '@/constants/theme';
 import { BackButton } from '@/components/navigation/back-button';
-import { useGallery } from '@/hooks/use-gallery';
 import { PHOTO_REPORT_ALBUMS } from '@/constants/local-photos';
-import { resolveAssetUri } from '@/utils/resolve-asset-uri';
 
-const ALBUMS_FOR_VIEWER = PHOTO_REPORT_ALBUMS.map((album) =>
-  album.photos.map((src) => ({ uri: resolveAssetUri(src) ?? '' })),
-);
-
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
-const H_PADDING = 12;
-const GAP = 8;
-const COLS = 3;
-const PHOTO_SIZE = (SCREEN_WIDTH - H_PADDING * 2 - GAP * (COLS - 1)) / COLS;
+const RESTAURANTS = ['Senator', 'Balkon'] as const;
 
 export default function PhotosScreen() {
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
-  const { photos } = useGallery();
-  const photosForViewer = photos.map((p) => ({ uri: p.imageUrl }));
-  const [viewerImages, setViewerImages] = useState<{ uri: string }[]>([]);
-  const [viewerIndex, setViewerIndex] = useState(0);
-  const openViewer = (images: { uri: string }[], index: number) => {
-    setViewerImages(images);
-    setViewerIndex(index);
-    setViewerVisible(true);
-  };
-  const [viewerVisible, setViewerVisible] = useState(false);
 
   return (
     <View style={styles.root}>
@@ -61,41 +39,29 @@ export default function PhotosScreen() {
             />
           </View>
           <Text style={styles.heroTitle}>{t('photos.title')}</Text>
-          <Text style={styles.heroSub}>{t('photos.subtitle')}</Text>
         </ImageBackground>
 
-        <View style={styles.grid}>
-          {photos.map((p, i) => (
-            <TouchableOpacity
-              key={p.id}
-              activeOpacity={0.85}
-              onPress={() => openViewer(photosForViewer, i)}
-              style={styles.photoTouch}
-            >
-              <ExpoImage
-                source={{ uri: p.imageUrl }} cachePolicy="memory-disk"
-                style={styles.photo}
-                contentFit="cover"
-                transition={200}
-              />
-            </TouchableOpacity>
-          ))}
-        </View>
-
-        {PHOTO_REPORT_ALBUMS.map((album, albumIndex) => (
-          <View key={album.key}>
-            <Text style={styles.albumTitle}>
-              {album.restaurant} · {t(`photos.albums.${album.titleKey}`)}
-            </Text>
-            <View style={styles.albumGrid}>
-              {album.photos.map((src, i) => (
+        {/* Each photo report is a folder (cover + title) grouped by restaurant */}
+        {RESTAURANTS.map((restaurant) => (
+          <View key={restaurant}>
+            <Text style={styles.groupTitle}>{restaurant}</Text>
+            <View style={styles.albumList}>
+              {PHOTO_REPORT_ALBUMS.filter((a) => a.restaurant === restaurant).map((album) => (
                 <TouchableOpacity
-                  key={i}
-                  activeOpacity={0.85}
-                  onPress={() => openViewer(ALBUMS_FOR_VIEWER[albumIndex], i)}
-                  style={styles.photoTouch}
+                  key={album.key}
+                  activeOpacity={0.9}
+                  style={styles.albumCard}
+                  onPress={() => router.push({ pathname: '/(tabs)/photos/[album]', params: { album: album.key } })}
                 >
-                  <ExpoImage source={src} style={styles.photo} contentFit="cover" transition={200} />
+                  <ExpoImage source={album.photos[0]} style={StyleSheet.absoluteFillObject} contentFit="cover" transition={200} />
+                  <View style={styles.albumOverlay} />
+                  <View style={styles.albumText}>
+                    <Text style={styles.albumTitle}>{t(`photos.albums.${album.titleKey}`)}</Text>
+                    <Text style={styles.albumMeta}>{t('photos.photos_count', { count: album.photos.length })}</Text>
+                  </View>
+                  <View style={styles.albumChevron}>
+                    <MaterialIcons name="chevron-right" size={22} color={BrandColors.white} />
+                  </View>
                 </TouchableOpacity>
               ))}
             </View>
@@ -104,14 +70,6 @@ export default function PhotosScreen() {
 
         <View style={{ height: 40 }} />
       </ScrollView>
-
-      <ImageViewing
-        images={viewerImages}
-        imageIndex={viewerIndex}
-        visible={viewerVisible}
-        onRequestClose={() => setViewerVisible(false)}
-        HeaderComponent={() => <ImageViewerHeader onClose={() => setViewerVisible(false)} />}
-      />
 
       <BackButton tint="dark" />
     </View>
@@ -147,42 +105,52 @@ const styles = StyleSheet.create({
     fontSize: 28,
     fontWeight: '700',
   },
-  heroSub: {
-    color: 'rgba(255,255,255,0.85)',
-    fontSize: 13,
-    marginTop: 4,
-  },
-  grid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    paddingHorizontal: H_PADDING,
-    paddingTop: 28,
-    gap: GAP,
-  },
-  photoTouch: {
-    width: PHOTO_SIZE,
-    height: PHOTO_SIZE,
-    borderRadius: 20,
-    overflow: 'hidden',
-  },
-  photo: {
-    width: '100%',
-    height: '100%',
-    backgroundColor: '#eee',
-  },
-  albumTitle: {
+  groupTitle: {
     color: BrandColors.gold,
-    fontSize: 15,
-    fontWeight: '600',
+    fontSize: 20,
+    fontWeight: '700',
     paddingHorizontal: 16,
-    paddingTop: 28,
+    paddingTop: 24,
     paddingBottom: 12,
   },
-  albumGrid: {
+  albumList: {
+    paddingHorizontal: 16,
+    gap: 14,
+  },
+  albumCard: {
+    height: 150,
+    borderRadius: 20,
+    overflow: 'hidden',
+    backgroundColor: '#eee',
     flexDirection: 'row',
-    flexWrap: 'wrap',
-    paddingHorizontal: H_PADDING,
-    gap: GAP,
+    alignItems: 'flex-end',
+    padding: 16,
+  },
+  albumOverlay: {
+    ...StyleSheet.absoluteFillObject,
+    backgroundColor: 'rgba(0,0,0,0.35)',
+  },
+  albumText: {
+    flex: 1,
+  },
+  albumTitle: {
+    color: BrandColors.white,
+    fontSize: 18,
+    fontWeight: '700',
+  },
+  albumMeta: {
+    marginTop: 2,
+    color: 'rgba(255,255,255,0.85)',
+    fontSize: 12,
+  },
+  albumChevron: {
+    width: 34,
+    height: 34,
+    borderRadius: 17,
+    borderWidth: 1.5,
+    borderColor: BrandColors.white,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   emptyWrap: {
     paddingVertical: 80,

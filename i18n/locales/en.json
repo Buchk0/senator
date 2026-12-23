@@ -6,7 +6,7 @@
   },
   "common": {
     "back": "Back",
-    "whatsapp": "WhatsApp",
+    "whatsapp": "Message on WhatsApp",
     "call": "Call",
     "cancel": "Cancel"
   },
@@ -25,6 +25,7 @@
     "title": "Photo Reports",
     "subtitle": "Moments from our restaurants and spaces",
     "empty": "No photos yet",
+    "photos_count": "{{count}} photos",
     "albums": {
       "senator_tasting": "Tasting evenings",
       "senator_gastro": "Gastronomic dinners",
@@ -122,9 +123,12 @@
   "hotel": {
     "promo_romance": {
       "badge": "Special rate",
-      "period": "Seasonal · 2–3 mo.",
       "title": "Romance above the city",
-      "description": "Spend an unforgettable evening at Hotel & Restaurant SENATOR"
+      "description": "Spend an unforgettable evening at Hotel & Restaurant SENATOR",
+      "includes_title": "The romantic offer includes:",
+      "items": ["A stay in a spacious room with panoramic city views", "A fruit basket and a bottle of champagne compliments of the hotel", "Breakfast for two (room service on request)", "SPA visit", "A unique opportunity for a photo shoot on the hotel grounds"],
+      "early": "Early check-in or late check-out available",
+      "cancel": "Free cancellation up to 24 hours before arrival"
     },
     "famous_guests_title": "Famous Guests",
     "famous_guests_show_all": "Show all ({{count}})",
@@ -145,6 +149,7 @@
       "fitness": "Fitness room",
       "fitness_desc": "Free access",
       "room_service": "Room Service",
+      "room_service_desc": "+20% to the order price",
       "laundry": "Laundry service",
       "parking": "Parking"
     },
@@ -156,6 +161,8 @@
     "title": "Hotel Senator",
     "subtitle": "Choose a room category",
     "book_btn": "Book",
+    "book_tariff_btn": "Book this rate",
+    "price_from_value": "from {{price}}",
     "more_btn": "More Details",
     "rooms": {
       "standard": {
@@ -174,19 +181,19 @@
         "single_label": "Single",
         "single_desc": "An elegant Deluxe room with a refined interior and all amenities for a comfortable stay. Spacious room with one large bed, workspace and premium bathroom.",
         "double_label": "Double",
-        "double_desc": "A luxurious Deluxe room with a king-size bed and panoramic city views. Exquisite décor, soft lighting and premium materials create an incomparable atmosphere of comfort.",
+        "double_desc": "A DELUXE room with a king-size double bed and city views. A stylish interior, thought out down to the last detail, creates a unique atmosphere of comfort.",
         "twin_label": "Twin",
-        "twin_desc": "A spacious Deluxe room with two separate beds. The ideal choice for business partners or friends. Premium interior and all Deluxe amenities.",
+        "twin_desc": "A spacious Deluxe room with two separate beds. The ideal choice for business partners or friends.",
         "premium_label": "Premium Deluxe",
-        "premium_desc": "The pinnacle of the Deluxe category — a Premium room with an expanded layout, designer furniture and exclusive finishing materials. A bathroom with jacuzzi and panoramic views make this room truly special."
+        "premium_desc": "A room with an enlarged floor area for those who value maximum space and a comfortable stay in a stylish, modern setting."
       },
       "suite": {
         "label": "Suite",
-        "short_desc": "Exclusive Suite apartments — the embodiment of luxury and impeccable service for the most discerning guests.",
+        "short_desc": "Exclusive Suite rooms — the embodiment of luxury and impeccable service for the most discerning guests.",
         "executive_label": "Executive",
-        "executive_desc": "The Executive Suite with a separate living room, bedroom and study. Impeccable service, designer interior and all amenities for the most discerning guests. Bathroom with jacuzzi and panoramic city views.",
+        "executive_desc": "An executive suite with panoramic city views. This spacious room, filled with light and air, consists of two rooms — a bedroom and a living room — a spacious bathroom, an additional guest toilet and two ergonomic work areas.",
         "presidential_label": "Presidential",
-        "presidential_desc": "The Presidential Suite — the highest category at Hotel Senator. Spacious apartments with two bedrooms, a living room, terrace and personal butler. Exclusive interior and boundless comfort for the most special guests."
+        "presidential_desc": "The Presidential Suite is the highest category at Hotel SENATOR. This spacious two-room suite with panoramic city views features a large bathroom with a shower enclosure and bathtub, plus an additional guest toilet. For your comfort: two work areas, two TVs and a capsule coffee machine."
       }
     }
   },
@@ -200,6 +207,16 @@
       "breakfast_title": "Family\nbreakfast",
       "breakfast_badge": "10% off",
       "breakfast_desc": "Every Sunday"
+    },
+    "balkon_features": {
+      "concept": "Unique Gastro Grill concept",
+      "grill": "The best American ceramic grill, PRIMO",
+      "cuisine": "A new format of modern cuisine",
+      "steaks": "The most delicious steaks",
+      "atmosphere": "A unique relaxing atmosphere",
+      "music": "Live music",
+      "music_note": "every Saturday",
+      "terrace": "Summer terrace"
     },
     "senator_features": {
       "cuisine": "Modern European cuisine\nand national dishes",
@@ -226,6 +243,7 @@
     "tab_promotions_events": "Promotions\nEvents",
     "menu_text": "Menu",
     "menu_photo": "Menu Photo",
+    "menu_show_more": "Show more",
     "balkon_title": "Gastro Grill Balkon",
     "balkon_subtitle": "Fire, Wine & Meat",
     "tab_menu": "Menu",
@@ -233,8 +251,8 @@
     "tab_events": "Events",
     "tab_info": "Info",
     "hours_title": "Working Hours",
-    "hours_weekdays": "Mon – Thu",
-    "hours_weekend": "Fri – Sun",
+    "hours_weekdays": "Sun – Thu",
+    "hours_weekend": "Fri & Sat",
     "book_table": "Book a Table",
     "view_coupons": "Coupons"
   },
@@ -255,7 +273,7 @@
     "tab_price": "Price",
     "section_categories": "Popular Categories",
     "section_treatments": "Popular Procedures",
-    "book_btn": "Book Appointment",
+    "book_btn": "Book",
     "price_from": "FROM",
     "min": "min",
     "hours_title": "Working Hours",
@@ -311,7 +329,7 @@
     "subtitle": "Private meetings in an exclusive atmosphere",
     "tab_photos": "Photos",
     "tab_info": "Info",
-    "book_btn": "Book the Room",
+    "book_btn": "Book",
     "capacity_title": "Capacity",
     "capacity_value": "Up to 12 people",
     "hours_title": "Working Hours",

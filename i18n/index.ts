@@ -12,8 +12,8 @@ i18n.use(initReactI18next).init({
     ru: { translation: ru },
     kz: { translation: kz },
   },
-  lng: 'kz',
-  fallbackLng: 'kz',
+  lng: 'ru',
+  fallbackLng: 'ru',
   interpolation: {
     escapeValue: false,
   },

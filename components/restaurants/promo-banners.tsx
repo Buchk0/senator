@@ -5,6 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { BrandColors } from '@/constants/theme';
 import { usePromoBanners } from '@/hooks/use-promo-banners';
 import { usePromoLink } from '@/hooks/use-promo-link';
+import { BALKON_CONTACT } from '@/hooks/use-contact-actions';
 
 interface Promo {
   id: string;
@@ -49,8 +50,8 @@ export interface PromoBannersProps {
 export function PromoBanners({ restaurant }: PromoBannersProps) {
   const { t } = useTranslation();
   const { banners, loading } = usePromoBanners(restaurant);
-  const linkHandler = usePromoLink();
   const isBalkon = restaurant === 'balkon';
+  const linkHandler = usePromoLink(isBalkon ? BALKON_CONTACT : undefined);
   const keyPrefix = isBalkon ? 'restaurants.balkon_promos' : 'restaurants.promos';
   const tint = isBalkon ? BALKON_TINT : SENATOR_TINT;
 

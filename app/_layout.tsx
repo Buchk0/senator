@@ -70,20 +70,6 @@ const LOCAL_IMAGES = [
   require('@/assets/images/grill-photo-5.jpg'),
 
   // Menus
-  require('@/assets/images/menu/senator/1.png'),
-  require('@/assets/images/menu/senator/2.png'),
-  require('@/assets/images/menu/senator/3.png'),
-  require('@/assets/images/menu/senator/4.png'),
-  require('@/assets/images/menu/senator/5.png'),
-  require('@/assets/images/menu/senator/6.png'),
-  require('@/assets/images/menu/senator/7.png'),
-  require('@/assets/images/menu/senator/8.png'),
-  require('@/assets/images/menu/balkon/1.png'),
-  require('@/assets/images/menu/balkon/2.png'),
-  require('@/assets/images/menu/balkon/3.png'),
-  require('@/assets/images/menu/balkon/4.png'),
-  require('@/assets/images/menu/balkon/5.png'),
-  require('@/assets/images/menu/balkon/6.png'),
 
   // Conference
   require('@/assets/images/conference/conference-bc.jpg'),
@@ -145,7 +131,6 @@ const LOCAL_IMAGES = [
   // Suite rooms
   require('@/assets/images/suite/executive/1.jpg'),
   require('@/assets/images/suite/executive/2.jpg'),
-  require('@/assets/images/suite/executive/3.jpg'),
   require('@/assets/images/suite/executive/4.jpg'),
   require('@/assets/images/suite/executive/5.jpg'),
   require('@/assets/images/suite/executive/6.jpg'),

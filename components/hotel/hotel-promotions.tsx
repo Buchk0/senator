@@ -1,8 +1,8 @@
+import { useState } from 'react';
 import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { Image, ImageSource } from 'expo-image';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
-import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { BrandColors } from '@/constants/theme';
 import { usePromoBanners } from '@/hooks/use-promo-banners';
@@ -11,13 +11,14 @@ import { usePromoLink } from '@/hooks/use-promo-link';
 interface HotelPromoCardProps {
   image: ImageSource | number;
   badge: string;
-  period: string;
   title: string;
   description: string;
   onPress?: () => void;
+  /** Chevron points down while the card's details are shown below it. */
+  expanded?: boolean;
 }
 
-function HotelPromoCard({ image, badge, period, title, description, onPress }: HotelPromoCardProps) {
+function HotelPromoCard({ image, badge, title, description, onPress, expanded }: HotelPromoCardProps) {
   return (
     <TouchableOpacity style={styles.card} activeOpacity={0.9} onPress={onPress} disabled={!onPress}>
       <View style={styles.imageWrap}>
@@ -29,7 +30,6 @@ function HotelPromoCard({ image, badge, period, title, description, onPress }: H
         ) : (
           <View />
         )}
-        {!!period && <Text style={styles.period}>{period}</Text>}
       </View>
 
       <Text style={styles.title}>{title}</Text>
@@ -38,7 +38,7 @@ function HotelPromoCard({ image, badge, period, title, description, onPress }: H
         <Text style={styles.description}>{description}</Text>
         {onPress && (
           <TouchableOpacity style={styles.chevron} activeOpacity={0.7} onPress={onPress}>
-            <MaterialIcons name="chevron-right" size={22} color={BrandColors.black} />
+            <MaterialIcons name={expanded ? 'expand-more' : 'chevron-right'} size={22} color={BrandColors.black} />
           </TouchableOpacity>
         )}
       </View>
@@ -46,8 +46,34 @@ function HotelPromoCard({ image, badge, period, title, description, onPress }: H
   );
 }
 
+/** Details of the built-in "Romance above the city" rate, per the designer's Figma. */
+function RomanceDetails() {
+  const { t } = useTranslation();
+  const items = t('hotel.promo_romance.items', { returnObjects: true }) as string[];
+
+  return (
+    <View style={styles.details}>
+      <Text style={styles.detailsTitle}>{t('hotel.promo_romance.includes_title')}</Text>
+      {items.map((item) => (
+        <View key={item} style={styles.detailsRow}>
+          <Text style={styles.detailsText}>{item}</Text>
+        </View>
+      ))}
+      <View style={styles.conditions}>
+        <View style={styles.conditionBox}>
+          <Text style={styles.conditionText}>{t('hotel.promo_romance.early')}</Text>
+        </View>
+        <View style={styles.conditionBox}>
+          <Text style={styles.conditionText}>{t('hotel.promo_romance.cancel')}</Text>
+        </View>
+      </View>
+    </View>
+  );
+}
+
 export function HotelPromotions() {
   const { t } = useTranslation();
+  const [romanceOpen, setRomanceOpen] = useState(false);
   const { banners, loading } = usePromoBanners('hotel');
   const linkHandler = usePromoLink();
 
@@ -57,14 +83,17 @@ export function HotelPromotions() {
   // Built-in card only until hotel banners exist in the admin panel
   if (!banners) {
     return (
-      <HotelPromoCard
-        image={require('@/assets/images/hotel/promo-romance.png')}
-        badge={t('hotel.promo_romance.badge')}
-        period={t('hotel.promo_romance.period')}
-        title={t('hotel.promo_romance.title')}
-        description={t('hotel.promo_romance.description')}
-        onPress={() => router.push('/(tabs)/restaurants/senator')}
-      />
+      <View>
+        <HotelPromoCard
+          image={require('@/assets/images/hotel/promo-romance.png')}
+          badge={t('hotel.promo_romance.badge')}
+          title={t('hotel.promo_romance.title')}
+          description={t('hotel.promo_romance.description')}
+          onPress={() => setRomanceOpen((open) => !open)}
+          expanded={romanceOpen}
+        />
+        {romanceOpen && <RomanceDetails />}
+      </View>
     );
   }
 
@@ -75,7 +104,6 @@ export function HotelPromotions() {
           key={b.id}
           image={{ uri: b.imageUrl }}
           badge={b.badge}
-          period={b.period}
           title={b.title}
           description={b.description}
           onPress={linkHandler(b.link, b.title)}
@@ -121,13 +149,6 @@ const styles = StyleSheet.create({
     fontWeight: '500',
     color: BrandColors.black,
   },
-  period: {
-    fontSize: 10,
-    fontWeight: '500',
-    color: BrandColors.white,
-    textShadowColor: 'rgba(0,0,0,0.5)',
-    textShadowRadius: 4,
-  },
   title: {
     marginTop: 16,
     paddingHorizontal: 6,
@@ -149,6 +170,47 @@ const styles = StyleSheet.create({
     fontSize: 11,
     lineHeight: 16,
     color: 'rgba(0,0,0,0.75)',
+  },
+  details: {
+    marginTop: 20,
+    paddingHorizontal: 4,
+  },
+  detailsTitle: {
+    fontSize: 18,
+    lineHeight: 22,
+    fontWeight: '600',
+    color: BrandColors.gold,
+    marginBottom: 6,
+  },
+  detailsRow: {
+    paddingVertical: 12,
+    borderBottomWidth: StyleSheet.hairlineWidth,
+    borderBottomColor: 'rgba(198, 156, 109, 0.6)',
+  },
+  detailsText: {
+    fontSize: 13,
+    lineHeight: 18,
+    color: BrandColors.black,
+  },
+  conditions: {
+    flexDirection: 'row',
+    gap: 10,
+    marginTop: 20,
+  },
+  conditionBox: {
+    flex: 1,
+    borderRadius: 18,
+    borderWidth: 1,
+    borderColor: 'rgba(198, 156, 109, 0.6)',
+    paddingHorizontal: 10,
+    paddingVertical: 12,
+    justifyContent: 'center',
+  },
+  conditionText: {
+    fontSize: 12,
+    lineHeight: 16,
+    textAlign: 'center',
+    color: BrandColors.black,
   },
   chevron: {
     width: 34,

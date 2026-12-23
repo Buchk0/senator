@@ -103,7 +103,9 @@ export default function RoomCategoryScreen() {
                   <View style={styles.subCardOverlay} />
                   <View style={styles.subCardTextWrap}>
                     <Text style={styles.subCardName}>{t(`hotel.rooms.${category.key}.${sub.key}_label` as any)}</Text>
-                    <Text style={styles.subCardPrice}>{sub.price}</Text>
+                    <Text style={styles.subCardPrice}>
+                      {sub.priceFrom ? t('hotel.price_from_value', { price: sub.price }) : sub.price}
+                    </Text>
                   </View>
                   {/* Strip button — hidden when expanded */}
                   {!isOpen && (

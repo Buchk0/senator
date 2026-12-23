@@ -1,9 +1,4 @@
-import { useState } from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
-import ImageViewing from 'react-native-image-viewing';
-import { ImageViewerHeader } from '@/components/image-viewer-header';
-import { FITNESS_PHOTOS } from '@/constants/local-photos';
-import { resolveAssetUri } from '@/utils/resolve-asset-uri';
+import { View, StyleSheet } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { Image } from 'expo-image';
 import { useTranslation } from 'react-i18next';
@@ -12,14 +7,10 @@ import { BrandColors } from '@/constants/theme';
 const AMENITIES = [
   { id: 'breakfast', icon: require('@/assets/images/hotel/icon-breakfast.svg'), hasDescription: true },
   { id: 'fitness', icon: require('@/assets/images/hotel/icon-fitness.svg'), hasDescription: true },
-  { id: 'room_service', icon: require('@/assets/images/hotel/icon-room-service.svg'), hasDescription: false },
+  { id: 'room_service', icon: require('@/assets/images/hotel/icon-room-service.svg'), hasDescription: true },
   { id: 'laundry', icon: require('@/assets/images/hotel/icon-laundry.svg'), hasDescription: false },
   { id: 'parking', icon: require('@/assets/images/hotel/icon-parking.svg'), hasDescription: false },
 ] as const;
-
-const FITNESS_PHOTOS_FOR_VIEWER = FITNESS_PHOTOS.map((src) => ({
-  uri: resolveAssetUri(src) ?? '',
-}));
 
 const BOOKING_BLUE = '#003b95';
 const BOOKING_BADGE_BLUE = '#006ce4';
@@ -27,8 +18,6 @@ const BORDER_COLOR = 'rgba(198, 156, 109, 0.5)';
 
 export function HotelInfo() {
   const { t } = useTranslation();
-  const [viewerIndex, setViewerIndex] = useState(0);
-  const [viewerVisible, setViewerVisible] = useState(false);
 
   return (
     <View style={styles.container}>
@@ -64,53 +53,15 @@ export function HotelInfo() {
               {item.hasDescription && (
                 <Text style={styles.amenityDesc}>{t(`hotel.info.${item.id}_desc`)}</Text>
               )}
-              {item.id === 'fitness' && (
-                <View style={styles.amenityPhotos}>
-                  {FITNESS_PHOTOS.map((src, i) => (
-                    <TouchableOpacity
-                      key={i}
-                      style={styles.amenityPhotoTouch}
-                      activeOpacity={0.85}
-                      onPress={() => {
-                        setViewerIndex(i);
-                        setViewerVisible(true);
-                      }}
-                    >
-                      <Image source={src} style={styles.amenityPhoto} contentFit="cover" />
-                    </TouchableOpacity>
-                  ))}
-                </View>
-              )}
             </View>
           </View>
         ))}
       </View>
-
-      <ImageViewing
-        images={FITNESS_PHOTOS_FOR_VIEWER}
-        imageIndex={viewerIndex}
-        visible={viewerVisible}
-        onRequestClose={() => setViewerVisible(false)}
-        HeaderComponent={() => <ImageViewerHeader onClose={() => setViewerVisible(false)} />}
-      />
     </View>
   );
 }
 
 const styles = StyleSheet.create({
-  amenityPhotos: {
-    flexDirection: 'row',
-    gap: 8,
-    marginTop: 10,
-  },
-  amenityPhotoTouch: {
-    flex: 1,
-  },
-  amenityPhoto: {
-    width: '100%',
-    aspectRatio: 3 / 2,
-    borderRadius: 12,
-  },
   container: {
     gap: 16,
   },

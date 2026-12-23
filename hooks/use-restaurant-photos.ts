@@ -7,6 +7,25 @@ import { LOCAL_RESTAURANT_PHOTOS } from '@/constants/local-photos';
 
 export type PhotoRestaurant = 'Senator' | 'Balkon';
 
+/**
+ * Old low-res Senator and Balkon photos (Firestore, uploaded 2026-07-05) the
+ * client asked to remove. Hidden here until they are deactivated in the admin panel.
+ */
+const HIDDEN_PHOTO_IDS = new Set([
+  '7VTIvXXuTvYFg18xqUcA',
+  '9ov9AavKJLrZIKHQuimS',
+  'qKX0TqYHdBereDRiKLsv',
+  'QzbLarniI5nboMsx8X5U',
+  'U1JdTiP8ei7aq3GH6jlv',
+  'e7lMfbWfKfLV2PXLZkyU',
+  // Balkon
+  'AOdSlk6JsqnUlm6tK6Cs',
+  'k6Mfaa2XvcHMGYrg482M',
+  'Q4LjWxXKyYOmRnMPX5fV',
+  'jeaPEJqQixrIo2L5aJF4',
+  'SX3TDwzkNoY6BlgFS72A',
+]);
+
 export interface RestaurantPhoto {
   id: string;
   restaurant: PhotoRestaurant;
@@ -103,7 +122,9 @@ export function useRestaurantGallery(restaurant: PhotoRestaurant) {
         source: src,
         uri: resolveAssetUri(src) ?? '',
       })),
-      ...photos.map((p) => ({ key: p.id, source: { uri: p.imageUrl }, uri: p.imageUrl })),
+      ...photos
+        .filter((p) => !HIDDEN_PHOTO_IDS.has(p.id))
+        .map((p) => ({ key: p.id, source: { uri: p.imageUrl }, uri: p.imageUrl })),
     ],
     [photos, restaurant],
   );

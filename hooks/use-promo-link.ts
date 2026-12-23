@@ -1,9 +1,12 @@
 import { router } from 'expo-router';
-import { useContactActions } from '@/hooks/use-contact-actions';
+import { ContactInfo, useContactActions } from '@/hooks/use-contact-actions';
 import type { PromoLink } from '@/hooks/use-promo-banners';
 
-/** Turns a banner's admin-chosen link into a press handler (undefined = not tappable). */
-export function usePromoLink() {
+/**
+ * Turns a banner's admin-chosen link into a press handler (undefined = not tappable).
+ * `contact` is whose phone the "contact" link opens (hotel reception by default).
+ */
+export function usePromoLink(contact?: ContactInfo) {
   const { showContactAlert } = useContactActions();
 
   return (link: PromoLink, title: string): (() => void) | undefined => {
@@ -15,7 +18,7 @@ export function usePromoLink() {
       case 'balkon':
         return () => router.push('/(tabs)/restaurants/balkon');
       case 'contact':
-        return () => showContactAlert(title);
+        return () => showContactAlert(title, contact);
       default:
         return undefined;
     }

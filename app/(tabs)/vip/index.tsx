@@ -23,10 +23,10 @@ const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
 const NAV_DARK = '#1a2035';
 
-const PHOTO_GAP = 12;
+const PHOTO_GAP = 8;
 const PHOTO_H_PAD = 16;
-// Photos are stacked vertically, full content width.
-const PHOTO_WIDTH = SCREEN_WIDTH - PHOTO_H_PAD * 2;
+// Photos in a 3-column grid that wraps onto new rows.
+const PHOTO_WIDTH = (SCREEN_WIDTH - PHOTO_H_PAD * 2 - PHOTO_GAP * 2) / 3;
 
 const PHOTOS = [
   require('@/assets/images/vip/vip-photo-1.jpg'),
@@ -229,6 +229,8 @@ const styles = StyleSheet.create({
 
   /* ── Photos ── */
   photosWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: PHOTO_GAP,
     paddingHorizontal: PHOTO_H_PAD,
     paddingTop: 20,
@@ -236,7 +238,7 @@ const styles = StyleSheet.create({
   },
   photo: {
     width: PHOTO_WIDTH,
-    aspectRatio: 3 / 2,
+    aspectRatio: 1,
     borderRadius: 12,
   },
 

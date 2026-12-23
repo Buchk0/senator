@@ -2,20 +2,35 @@ import { useCallback } from 'react';
 import { Alert, Linking } from 'react-native';
 import { useTranslation } from 'react-i18next';
 
-const PHONE_DISPLAY = '+7 777 777 77 77';
-const PHONE_TEL = 'tel:+7777777777';
-const WHATSAPP_URL = 'https://wa.me/77777777777';
+export interface ContactInfo {
+  phoneDisplay: string;
+  phoneTel: string;
+  whatsappUrl: string;
+}
+
+/** Hotel reception: used everywhere except restaurant Balkon. */
+export const HOTEL_CONTACT: ContactInfo = {
+  phoneDisplay: '+7 775 025 03 50',
+  phoneTel: 'tel:+77750250350',
+  whatsappUrl: 'https://api.whatsapp.com/send?phone=77750250350',
+};
+
+export const BALKON_CONTACT: ContactInfo = {
+  phoneDisplay: '+7 775 025 03 00',
+  phoneTel: 'tel:+77750250300',
+  whatsappUrl: 'https://api.whatsapp.com/send?phone=77750250300',
+};
 
 export function useContactActions() {
   const { t } = useTranslation();
 
-  const showContactAlert = useCallback((title?: string) => {
+  const showContactAlert = useCallback((title?: string, contact: ContactInfo = HOTEL_CONTACT) => {
     Alert.alert(
       title ?? '',
       undefined,
       [
-        { text: `${t('common.call')} ${PHONE_DISPLAY}`, onPress: () => Linking.openURL(PHONE_TEL) },
-        { text: t('common.whatsapp'), onPress: () => Linking.openURL(WHATSAPP_URL) },
+        { text: `${t('common.call')} ${contact.phoneDisplay}`, onPress: () => Linking.openURL(contact.phoneTel) },
+        { text: t('common.whatsapp'), onPress: () => Linking.openURL(contact.whatsappUrl) },
         { text: t('common.cancel'), style: 'cancel' },
       ],
       { cancelable: true }
