@@ -29,14 +29,14 @@ const PHOTO_SIZE = (SCREEN_WIDTH - H_PADDING * 2 - GAP * (COLS - 1)) / COLS;
 export default function PhotoAlbumScreen() {
   const insets = useSafeAreaInsets();
   const { t } = useTranslation();
-  const { album: albumKey } = useLocalSearchParams<{ album: string }>();
+  const { venue, album: albumKey } = useLocalSearchParams<{ venue: string; album: string }>();
   const album = PHOTO_REPORT_ALBUMS.find((a) => a.key === albumKey);
   const [viewerIndex, setViewerIndex] = useState(0);
   const [viewerVisible, setViewerVisible] = useState(false);
 
   const goBack = () => {
     if (router.canGoBack()) router.back();
-    else router.replace('/(tabs)/photos');
+    else router.replace({ pathname: '/(tabs)/photos/[venue]', params: { venue: venue ?? 'senator' } });
   };
 
   if (!album) {

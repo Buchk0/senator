@@ -16,7 +16,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { BrandColors } from '@/constants/theme';
 import { useTranslation } from 'react-i18next';
 import { BackButton } from '@/components/navigation/back-button';
-import { useContactActions } from '@/hooks/use-contact-actions';
+import { CONFERENCE_CONTACT, useContactActions } from '@/hooks/use-contact-actions';
 import { ConferencePrices } from '@/components/conference/conference-prices';
 import { ConferenceMenu } from '@/components/conference/conference-menu';
 import { resolveAssetUri } from '@/utils/resolve-asset-uri';
@@ -115,6 +115,7 @@ export default function ConferenceScreen() {
             {PHOTOS.map((src, i) => (
               <TouchableOpacity
                 key={i}
+                style={styles.photoTouch}
                 activeOpacity={0.9}
                 onPress={() => { setViewerIndex(i); setViewerVisible(true); }}
               >
@@ -156,7 +157,7 @@ export default function ConferenceScreen() {
 
       {/* ─── Sticky Book Button ─── */}
       <View style={styles.reserveBar}>
-        <TouchableOpacity style={styles.reserveBtn} activeOpacity={0.85} onPress={() => showContactAlert(t('conference.book_btn'))}>
+        <TouchableOpacity style={styles.reserveBtn} activeOpacity={0.85} onPress={() => showContactAlert(t('conference.book_btn'), CONFERENCE_CONTACT)}>
           <Text style={styles.reserveText}>{t('conference.book_btn')}</Text>
         </TouchableOpacity>
       </View>
@@ -251,10 +252,17 @@ const styles = StyleSheet.create({
     paddingTop: 20,
     paddingBottom: 20,
   },
+  // Explicit width + height: aspectRatio on an Image inside the wrapping row
+  // is ignored on iOS and the photo renders at its full 1600px size.
+  photoTouch: {
+    width: PHOTO_WIDTH,
+    height: PHOTO_WIDTH,
+    borderRadius: 12,
+    overflow: 'hidden',
+  },
   photo: {
     width: PHOTO_WIDTH,
-    aspectRatio: 1,
-    borderRadius: 12,
+    height: PHOTO_WIDTH,
   },
 
   /* ── Info ── */

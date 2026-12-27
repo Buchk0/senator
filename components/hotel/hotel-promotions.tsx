@@ -1,5 +1,7 @@
 import { useState } from 'react';
-import { View, TouchableOpacity, StyleSheet } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Image as RNImage } from 'react-native';
+import ImageViewing from 'react-native-image-viewing';
+import { ImageViewerHeader } from '@/components/image-viewer-header';
 import { Text } from '@/components/ui/text';
 import { Image, ImageSource } from 'expo-image';
 import MaterialIcons from '@expo/vector-icons/MaterialIcons';
@@ -22,7 +24,13 @@ function HotelPromoCard({ image, badge, title, description, onPress, expanded }:
   return (
     <TouchableOpacity style={styles.card} activeOpacity={0.9} onPress={onPress} disabled={!onPress}>
       <View style={styles.imageWrap}>
-        <Image source={image} style={StyleSheet.absoluteFillObject} contentFit="cover" transition={200} cachePolicy="memory-disk" />
+        <Image
+          source={image}
+          style={StyleSheet.absoluteFillObject}
+          contentFit="cover"
+          transition={200}
+          cachePolicy="memory-disk"
+        />
         {badge ? (
           <View style={styles.badge}>
             <Text style={styles.badgeText}>{badge}</Text>
@@ -46,10 +54,68 @@ function HotelPromoCard({ image, badge, title, description, onPress, expanded }:
   );
 }
 
+const ROMANCE_PHOTOS = [
+  require('@/assets/images/hotel/romance/1.jpg'),
+  require('@/assets/images/hotel/romance/2.jpg'),
+  require('@/assets/images/hotel/romance/3.jpg'),
+  require('@/assets/images/hotel/romance/4.jpg'),
+  require('@/assets/images/hotel/romance/5.jpg'),
+  require('@/assets/images/hotel/romance/6.jpg'),
+  require('@/assets/images/hotel/romance/7.jpg'),
+  require('@/assets/images/hotel/romance/8.jpg'),
+  require('@/assets/images/hotel/romance/9.jpg'),
+  require('@/assets/images/hotel/romance/10.jpg'),
+  require('@/assets/images/hotel/romance/11.jpg'),
+  require('@/assets/images/hotel/romance/12.jpg'),
+  require('@/assets/images/hotel/romance/13.jpg'),
+];
+const ROMANCE_PHOTOS_FOR_VIEWER = ROMANCE_PHOTOS.map((src) => RNImage.resolveAssetSource(src));
+const PHOTO_GAP = 8;
+
+/** 3-column grid of romance photos; tap opens the fullscreen viewer. */
+function RomancePhotos() {
+  const [width, setWidth] = useState(0);
+  const [viewerIndex, setViewerIndex] = useState(0);
+  const [viewerVisible, setViewerVisible] = useState(false);
+  // Explicit size: aspectRatio inside a wrapping row is ignored on iOS
+  const size = width ? Math.floor((width - PHOTO_GAP * 2) / 3) : 0;
+
+  return (
+    <>
+      <View style={styles.photosWrap} onLayout={(e) => setWidth(e.nativeEvent.layout.width)}>
+        {size > 0 &&
+          ROMANCE_PHOTOS.map((src, i) => (
+            <TouchableOpacity
+              key={i}
+              style={[styles.photoTouch, { width: size, height: size }]}
+              activeOpacity={0.9}
+              onPress={() => {
+                setViewerIndex(i);
+                setViewerVisible(true);
+              }}
+            >
+              <Image source={src} style={{ width: size, height: size }} contentFit="cover" cachePolicy="memory-disk" />
+            </TouchableOpacity>
+          ))}
+      </View>
+      {/* Viewer outside the grid: as a flex child it took a gap slot and pushed the 3rd photo to a new row */}
+      <ImageViewing
+        images={ROMANCE_PHOTOS_FOR_VIEWER}
+        imageIndex={viewerIndex}
+        visible={viewerVisible}
+        onRequestClose={() => setViewerVisible(false)}
+        HeaderComponent={() => <ImageViewerHeader onClose={() => setViewerVisible(false)} />}
+      />
+    </>
+  );
+}
+
 /** Details of the built-in "Romance above the city" rate, per the designer's Figma. */
 function RomanceDetails() {
   const { t } = useTranslation();
-  const items = t('hotel.promo_romance.items', { returnObjects: true }) as string[];
+  const items = t('hotel.promo_romance.items', {
+    returnObjects: true,
+  }) as string[];
 
   return (
     <View style={styles.details}>
@@ -67,6 +133,7 @@ function RomanceDetails() {
           <Text style={styles.conditionText}>{t('hotel.promo_romance.cancel')}</Text>
         </View>
       </View>
+      <RomancePhotos />
     </View>
   );
 }
@@ -211,6 +278,16 @@ const styles = StyleSheet.create({
     lineHeight: 16,
     textAlign: 'center',
     color: BrandColors.black,
+  },
+  photosWrap: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: PHOTO_GAP,
+    marginTop: 20,
+  },
+  photoTouch: {
+    borderRadius: 12,
+    overflow: 'hidden',
   },
   chevron: {
     width: 34,

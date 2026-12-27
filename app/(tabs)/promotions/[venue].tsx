@@ -1,28 +1,54 @@
-import { View, Image, StyleSheet, ImageBackground, ScrollView } from 'react-native';
-import { Text } from '@/components/ui/text';
-import { router, useLocalSearchParams } from 'expo-router';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useTranslation } from 'react-i18next';
-import { BrandColors } from '@/constants/theme';
-import { BackButton } from '@/components/navigation/back-button';
-import { isVenue } from '@/components/venue-picker';
-import { PromoBanners } from '@/components/restaurants/promo-banners';
 import { HotelPromotions } from '@/components/hotel/hotel-promotions';
+import { BackButton } from '@/components/navigation/back-button';
+import { PromoBanners } from '@/components/restaurants/promo-banners';
+import { Text } from '@/components/ui/text';
+import { isVenue } from '@/components/venue-picker';
+import { BrandColors } from '@/constants/theme';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useTranslation } from 'react-i18next';
+import { useState } from 'react';
+import { Image, ScrollView, StyleSheet, useWindowDimensions, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+// Header photo per venue: hotel room for the hotel, each restaurant's own interior
+const HERO_IMAGES = {
+  hotel: require('@/assets/images/deluxe/deluxe-double/1.jpg'),
+  senator: require('@/assets/images/senator-bc.jpg'),
+  balkon: require('@/assets/images/grill-bc.jpg'),
+} as const;
+
+/** Photo is this much taller than the header, so it fills it with a slight centred crop. */
+const HERO_ZOOM = 1.2;
 
 export default function VenuePromotionsScreen() {
   const insets = useSafeAreaInsets();
+  const { width: screenWidth } = useWindowDimensions();
   const { t } = useTranslation();
   const { venue: venueParam } = useLocalSearchParams<{ venue: string }>();
   const venue = isVenue(venueParam) ? venueParam : 'senator';
+  // Measured header height: the photo gets exact pixel size and offset (percentages are unreliable on iOS)
+  const [heroHeight, setHeroHeight] = useState(0);
+  const photoHeight = heroHeight * HERO_ZOOM;
 
   return (
     <View style={styles.root}>
       <ScrollView bounces={false} showsVerticalScrollIndicator={false}>
-        <ImageBackground
-          source={require('@/assets/images/senator-bc.jpg')}
-          style={[styles.hero, { paddingTop: insets.top + 140 }]}
-          resizeMode="cover"
+        {/* Explicit screen width: ImageBackground's % width left a grey strip on the right on iOS */}
+        <View
+          style={[styles.hero, { width: screenWidth, paddingTop: insets.top + 140 }]}
+          onLayout={(e) => setHeroHeight(e.nativeEvent.layout.height)}
         >
+          {heroHeight > 0 && (
+            <Image
+              source={HERO_IMAGES[venue]}
+              style={[
+                styles.heroImage,
+                // Centred vertically: equal crop above and below
+                { width: screenWidth, height: photoHeight, top: (heroHeight - photoHeight) / 2 },
+              ]}
+              resizeMode="cover"
+            />
+          )}
           <View style={styles.heroOverlay} />
           <View style={[styles.logoWrap, { top: insets.top + 12 }]}>
             <Image
@@ -33,7 +59,7 @@ export default function VenuePromotionsScreen() {
           </View>
           <Text style={styles.heroTitle}>{t('promotions.title_full')}</Text>
           <Text style={styles.heroSub}>{t('promotions.subtitle')}</Text>
-        </ImageBackground>
+        </View>
 
         <View style={styles.body}>
           {venue === 'hotel' ? (
@@ -59,9 +85,13 @@ const styles = StyleSheet.create({
     backgroundColor: BrandColors.white,
   },
   hero: {
-    width: '100%',
     paddingHorizontal: 16,
     paddingBottom: 40,
+    overflow: 'hidden',
+  },
+  heroImage: {
+    position: 'absolute',
+    left: 0,
   },
   heroOverlay: {
     ...StyleSheet.absoluteFillObject,

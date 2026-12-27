@@ -356,7 +356,8 @@ const styles = StyleSheet.create({
   /* ── Menu images ── */
   menuWrap: {
     paddingTop: 0,
-    gap: 0,
+    // Small white gap between photo menu pages
+    gap: 10,
   },
   menuImage: {
     width: SCREEN_WIDTH,

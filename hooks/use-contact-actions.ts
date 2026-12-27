@@ -8,11 +8,18 @@ export interface ContactInfo {
   whatsappUrl: string;
 }
 
-/** Hotel reception: used everywhere except restaurant Balkon. */
+/** Hotel reception: used everywhere except Balkon, the conference hall and VIP. */
 export const HOTEL_CONTACT: ContactInfo = {
   phoneDisplay: '+7 775 025 03 50',
   phoneTel: 'tel:+77750250350',
   whatsappUrl: 'https://api.whatsapp.com/send?phone=77750250350',
+};
+
+/** Conference hall and VIP meeting room bookings. */
+export const CONFERENCE_CONTACT: ContactInfo = {
+  phoneDisplay: '+7 775 025 03 53',
+  phoneTel: 'tel:+77750250353',
+  whatsappUrl: 'https://api.whatsapp.com/send?phone=77750250353',
 };
 
 export const BALKON_CONTACT: ContactInfo = {

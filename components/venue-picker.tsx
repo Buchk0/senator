@@ -24,6 +24,7 @@ const VENUE_DARK_BG = '#1e2340';
 
 export interface VenuePickerProps {
   title: string;
+  /** Empty string hides the subtitle. */
   subtitle: string;
   venues: Venue[];
   onSelect: (venue: Venue) => void;
@@ -50,7 +51,7 @@ export function VenuePicker({ title, subtitle, venues, onSelect }: VenuePickerPr
         showsVerticalScrollIndicator={false}
       >
         <Text style={styles.title}>{title}</Text>
-        <Text style={styles.subtitle}>{subtitle}</Text>
+        {!!subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
 
         <View style={styles.list}>
           {venues.map((venue) => (
