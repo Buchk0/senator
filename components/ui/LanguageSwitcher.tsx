@@ -27,6 +27,7 @@ export function LanguageSwitcher({ activeLanguage, onLanguageChange }: Props) {
   );
 }
 
+// Sizes are 15% smaller than the original design (padding 6/10/8, font 13)
 const styles = StyleSheet.create({
   switcher: {
     flexDirection: 'row',
@@ -34,12 +35,12 @@ const styles = StyleSheet.create({
     borderRadius: 50,
     borderWidth: 1,
     borderColor: BrandColors.gold,
-    padding: 6,
+    padding: 5,
     alignSelf: 'center',
   },
   btn: {
-    paddingHorizontal: 10,
-    paddingVertical: 8,
+    paddingHorizontal: 8.5,
+    paddingVertical: 7,
     borderRadius: 50,
   },
   btnActive: {
@@ -48,9 +49,9 @@ const styles = StyleSheet.create({
   text: {
     color: 'rgba(255,255,255,0.7)',
     fontWeight: '600',
-    fontSize: 13,
+    fontSize: 11,
   },
   textActive: {
-    color: '#1a2035',
+    color: '#1d0f06',
   },
 });

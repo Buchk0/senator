@@ -106,7 +106,7 @@ const styles = StyleSheet.create({
     title: {
         fontSize: 28,
         fontWeight: '700',
-        color: '#1a2035',
+        color: '#1d0f06',
         marginBottom: 8,
     },
     subtitle: {
@@ -117,7 +117,7 @@ const styles = StyleSheet.create({
     label: {
         fontSize: 13,
         fontWeight: '600',
-        color: '#1a2035',
+        color: '#1d0f06',
         marginBottom: 8,
     },
     input: {
@@ -127,14 +127,14 @@ const styles = StyleSheet.create({
         paddingVertical: 14,
         paddingHorizontal: 16,
         fontSize: 22,
-        color: '#1a2035',
+        color: '#1d0f06',
         backgroundColor: '#f9f9f9',
         marginBottom: 20,
         textAlign: 'center',
         letterSpacing: 8,
     },
     btn: {
-        backgroundColor: '#1a2035',
+        backgroundColor: '#1d0f06',
         borderRadius: 50,
         paddingVertical: 16,
         alignItems: 'center',

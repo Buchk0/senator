@@ -253,7 +253,7 @@ export default function RootLayout() {
 const splash = StyleSheet.create({
   root: {
     flex: 1,
-    backgroundColor: '#1a2035',
+    backgroundColor: '#1d0f06',
     alignItems: 'center',
     justifyContent: 'center',
     gap: 40,

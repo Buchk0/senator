@@ -187,7 +187,7 @@ const styles = StyleSheet.create({
         fontSize: 13,
     },
     langTextActive: {
-        color: '#1a2035',
+        color: '#1d0f06',
     },
     phoneContainer: {
         backgroundColor: 'rgba(0,0,0,0.35)',

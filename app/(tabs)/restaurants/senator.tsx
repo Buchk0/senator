@@ -29,7 +29,7 @@ import { resolveAssetUri } from '@/utils/resolve-asset-uri';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
-const NAV_DARK = '#1a2035';
+const NAV_DARK = '#1d0f06';
 
 const PHOTO_GAP = 8;
 const PHOTO_H_PAD = 16;

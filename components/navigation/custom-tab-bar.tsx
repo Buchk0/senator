@@ -1,4 +1,4 @@
-import { View, TouchableOpacity, StyleSheet, Platform } from 'react-native';
+import { View, TouchableOpacity, StyleSheet, Platform, useWindowDimensions } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { BottomTabBarProps } from '@react-navigation/bottom-tabs';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -6,11 +6,17 @@ import { Image } from 'expo-image';
 import { router, usePathname } from 'expo-router';
 import { BrandColors } from '@/constants/theme';
 
-const NAV_DARK = '#1a2035';
+const NAV_DARK = '#1d0f06';
 const LABEL_MAX_FONT_SCALE = 1;
 // iPhones with a home indicator report a ~34px inset, which left the bar
 // floating too high; this keeps it just clear of the indicator.
 const IOS_HOME_INDICATOR_PADDING = 20;
+const BAR_H_PAD = 8;
+const TAB_GAP = 6;
+// Square tabs: same size for every item, capped so they don't balloon on tablets
+const MAX_TAB_SIZE = 80;
+// Tabs are a bit lower than they are wide
+const TAB_HEIGHT_RATIO = 0.85;
 
 type TabSpec = {
   key: string;
@@ -45,6 +51,11 @@ export function CustomTabBar(_: BottomTabBarProps) {
   const insets = useSafeAreaInsets();
   const pathname = usePathname();
   const activeKey = getActiveKey(pathname);
+  const { width: screenWidth } = useWindowDimensions();
+  const tabSize = Math.min(
+    MAX_TAB_SIZE,
+    Math.floor((screenWidth - BAR_H_PAD * 2 - TAB_GAP * (TABS.length - 1)) / TABS.length),
+  );
   const paddingBottom = Platform.OS === 'ios' && insets.bottom > 0
     ? IOS_HOME_INDICATOR_PADDING
     : insets.bottom + 8;
@@ -57,7 +68,7 @@ export function CustomTabBar(_: BottomTabBarProps) {
           <TouchableOpacity
             key={tab.key}
             onPress={() => router.push(tab.route as any)}
-            style={styles.tab}
+            style={[styles.tab, { width: tabSize, height: Math.round(tabSize * TAB_HEIGHT_RATIO) }]}
             activeOpacity={0.7}
           >
             <View style={[styles.pill, isFocused && styles.pillActive]}>
@@ -87,29 +98,26 @@ export function CustomTabBar(_: BottomTabBarProps) {
 const styles = StyleSheet.create({
   container: {
     flexDirection: 'row',
+    justifyContent: 'center',
+    gap: TAB_GAP,
     backgroundColor: BrandColors.white,
-    paddingTop: 16,
-    paddingHorizontal: 6,
+    paddingTop: 12,
+    paddingHorizontal: BAR_H_PAD,
     shadowColor: '#000',
     shadowOffset: { width: 0, height: -2 },
     shadowOpacity: 0.06,
     shadowRadius: 8,
     elevation: 10,
   },
-  tab: {
+  tab: {},
+  pill: {
     flex: 1,
     alignItems: 'center',
-  },
-  pill: {
-    flexGrow: 1,
-    alignItems: 'center',
-    justifyContent: 'flex-start',
-    paddingVertical: 6,
+    justifyContent: 'center',
     paddingHorizontal: 2,
-    borderRadius: 12,
+    borderRadius: 14,
     overflow: 'hidden',
-    gap: 4,
-    width: '100%',
+    gap: 5,
   },
   pillActive: {
     backgroundColor: NAV_DARK,

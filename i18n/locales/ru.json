@@ -131,6 +131,7 @@
       "cancel": "Отмена бронирования возможна за 24 часа до заезда"
     },
     "famous_guests_title": "Знаменитые Гости",
+    "awards_title": "Награды",
     "famous_guests_show_all": "Показать все ({{count}})",
     "famous_guests_show_less": "Свернуть",
     "prices": {

@@ -78,7 +78,7 @@ function CouponCard({ c, timerSeconds, onUse }: CouponCardProps) {
         isExpired ? (
           /* Coupon expired */
           <View style={styles.expiredBadge}>
-            <MaterialIcons name="check-circle" size={16} color="rgba(11,27,46,0.4)" />
+            <MaterialIcons name="check-circle" size={16} color="rgba(29,15,6,0.4)" />
             <Text style={styles.expiredText}>{t('coupons.used')}</Text>
           </View>
         ) : isActive ? (
@@ -361,7 +361,7 @@ const styles = StyleSheet.create({
   subTitle: {
     fontSize: 13,
     fontWeight: '600',
-    color: 'rgba(11,27,46,0.65)',
+    color: 'rgba(29,15,6,0.65)',
     marginTop: 4,
   },
   filterWrapper: {
@@ -372,7 +372,7 @@ const styles = StyleSheet.create({
     backgroundColor: BrandColors.white,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(11,27,46,0.10)',
+    borderColor: 'rgba(29,15,6,0.10)',
     padding: 16,
     shadowColor: BrandColors.navy,
     shadowOffset: { width: 0, height: 6 },
@@ -393,12 +393,12 @@ const styles = StyleSheet.create({
   resetBtn: {
     fontSize: 13,
     fontWeight: '600',
-    color: 'rgba(11,27,46,0.65)',
+    color: 'rgba(29,15,6,0.65)',
   },
   segmentLabel: {
     fontSize: 11,
     fontWeight: '700',
-    color: 'rgba(11,27,46,0.55)',
+    color: 'rgba(29,15,6,0.55)',
     letterSpacing: 1,
     textTransform: 'uppercase',
     marginTop: 12,
@@ -413,8 +413,8 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: 'rgba(11,27,46,0.10)',
-    backgroundColor: 'rgba(11,27,46,0.03)',
+    borderColor: 'rgba(29,15,6,0.10)',
+    backgroundColor: 'rgba(29,15,6,0.03)',
     justifyContent: 'center',
     alignItems: 'center',
   },
@@ -425,7 +425,7 @@ const styles = StyleSheet.create({
   segmentBtnText: {
     fontSize: 13,
     fontWeight: '700',
-    color: 'rgba(11,27,46,0.78)',
+    color: 'rgba(29,15,6,0.78)',
   },
   segmentBtnTextActive: {
     color: BrandColors.white,
@@ -447,7 +447,7 @@ const styles = StyleSheet.create({
   sectionSubtitle: {
     fontSize: 12,
     fontWeight: '600',
-    color: 'rgba(11,27,46,0.65)',
+    color: 'rgba(29,15,6,0.65)',
     marginTop: 2,
   },
   couponsSection: {
@@ -457,7 +457,7 @@ const styles = StyleSheet.create({
     backgroundColor: BrandColors.white,
     borderRadius: 20,
     borderWidth: 1,
-    borderColor: 'rgba(11,27,46,0.10)',
+    borderColor: 'rgba(29,15,6,0.10)',
     padding: 16,
     shadowColor: BrandColors.navy,
     shadowOffset: { width: 0, height: 6 },
@@ -488,8 +488,8 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: 'rgba(11,27,46,0.12)',
-    backgroundColor: 'rgba(11,27,46,0.06)',
+    borderColor: 'rgba(29,15,6,0.12)',
+    backgroundColor: 'rgba(29,15,6,0.06)',
   },
   couponTypePillText: {
     fontSize: 12,
@@ -501,13 +501,13 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: 'rgba(11,27,46,0.12)',
-    backgroundColor: 'rgba(11,27,46,0.03)',
+    borderColor: 'rgba(29,15,6,0.12)',
+    backgroundColor: 'rgba(29,15,6,0.03)',
   },
   couponOneTimePillText: {
     fontSize: 12,
     fontWeight: '700',
-    color: 'rgba(11,27,46,0.70)',
+    color: 'rgba(29,15,6,0.70)',
   },
   couponTitle: {
     fontSize: 16,
@@ -518,24 +518,24 @@ const styles = StyleSheet.create({
   couponDesc: {
     fontSize: 13,
     fontWeight: '600',
-    color: 'rgba(11,27,46,0.72)',
+    color: 'rgba(29,15,6,0.72)',
     marginTop: 6,
     lineHeight: 18,
   },
   couponDivider: {
     height: 1,
-    backgroundColor: 'rgba(11,27,46,0.08)',
+    backgroundColor: 'rgba(29,15,6,0.08)',
     marginVertical: 12,
   },
   couponTerms: {
     fontSize: 12,
     fontWeight: '600',
-    color: 'rgba(11,27,46,0.62)',
+    color: 'rgba(29,15,6,0.62)',
     lineHeight: 17,
   },
   couponTermsLabel: {
     fontWeight: '700',
-    color: 'rgba(11,27,46,0.75)',
+    color: 'rgba(29,15,6,0.75)',
   },
 
   /* Use button */
@@ -580,8 +580,8 @@ const styles = StyleSheet.create({
     height: 50,
     borderRadius: 999,
     borderWidth: 1,
-    borderColor: 'rgba(11,27,46,0.12)',
-    backgroundColor: 'rgba(11,27,46,0.04)',
+    borderColor: 'rgba(29,15,6,0.12)',
+    backgroundColor: 'rgba(29,15,6,0.04)',
     flexDirection: 'row',
     justifyContent: 'center',
     alignItems: 'center',
@@ -589,7 +589,7 @@ const styles = StyleSheet.create({
     marginTop: 12,
   },
   expiredText: {
-    color: 'rgba(11,27,46,0.4)',
+    color: 'rgba(29,15,6,0.4)',
     fontWeight: '700',
     fontSize: 14,
   },

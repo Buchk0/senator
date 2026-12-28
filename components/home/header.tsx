@@ -19,16 +19,18 @@ export function Header({ activeLanguage, onLanguageChange, largeLogo = false }: 
   const insets = useSafeAreaInsets();
 
   if (largeLogo) {
+    // The "SH" box (top ~30pt of the logo, centre at 15) is vertically centred on
+    // the language switcher (top: insets.top + 11, ~39pt tall, centre at +30)
     return (
-      <View style={[styles.largeContainer, { paddingTop: insets.top + 36 }]}>
+      <View style={[styles.largeContainer, { paddingTop: insets.top + 15 }]}>
         <Image
           source={require('@/assets/images/home/logo.png')}
           style={styles.largeLogoImage}
           resizeMode="contain"
         />
 
-        {/* Language switcher — top right */}
-        <View style={[styles.switcherWrapper, { right: 20, top: insets.top + 8 }]}>
+        {/* Language switcher — top right; top +11 keeps the smaller switcher's centre where it was */}
+        <View style={[styles.switcherWrapper, { right: 20, top: insets.top + 11 }]}>
           <LanguageSwitcher
             activeLanguage={activeLanguage}
             onLanguageChange={onLanguageChange}

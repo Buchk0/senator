@@ -42,7 +42,7 @@ export default function ProfileTab() {
         </View>
         <View style={styles.actionCardsRow}>
           <TouchableOpacity style={styles.actionPill} onPress={() => router.push('/(tabs)/coupons')} activeOpacity={0.8}>
-            <MaterialIcons name="confirmation-number" size={18} color="#1a2035" />
+            <MaterialIcons name="confirmation-number" size={18} color="#1d0f06" />
             <View style={{ flex: 1 }}>
               <Text style={styles.actionCardTitle}>{t('profile.my_coupons')}</Text>
               <Text style={styles.actionCardSub}>{t('profile.coupon_sub')}</Text>
@@ -50,7 +50,7 @@ export default function ProfileTab() {
           </TouchableOpacity>
 
           <View style={styles.actionPill}>
-            <MaterialIcons name="cake" size={18} color="#1a2035" />
+            <MaterialIcons name="cake" size={18} color="#1d0f06" />
             <View style={{ flex: 1 }}>
               <Text style={styles.actionCardTitle} numberOfLines={1}>{t('profile.birthday')}</Text>
               <Text style={styles.actionCardSub}>{profile?.birthDate}</Text>
@@ -66,14 +66,14 @@ export default function ProfileTab() {
         <TouchableOpacity style={styles.helpRow} activeOpacity={0.8} onPress={() => showContactAlert(t('profile.contact_reception'))}>
           <Text style={styles.helpCardText}>{t('profile.contact_reception')}</Text>
           <View style={styles.chevronCircle}>
-            <MaterialIcons name="chevron-right" size={22} color="#1a2035" />
+            <MaterialIcons name="chevron-right" size={22} color="#1d0f06" />
           </View>
         </TouchableOpacity>
 
         <TouchableOpacity style={styles.helpRow} activeOpacity={0.8} onPress={() => Linking.openURL('https://maps.app.goo.gl/kRDshYUDDvmSryyX6?g_st=ic')}>
           <Text style={styles.helpCardText}>{t('profile.directions')}</Text>
           <View style={styles.chevronCircle}>
-            <MaterialIcons name="chevron-right" size={22} color="#1a2035" />
+            <MaterialIcons name="chevron-right" size={22} color="#1d0f06" />
           </View>
         </TouchableOpacity>
       </View>
@@ -110,7 +110,7 @@ const styles = StyleSheet.create({
   fullName: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#1a2035',
+    color: '#1d0f06',
     marginBottom: 10,
   },
   infoRow: {
@@ -126,7 +126,7 @@ const styles = StyleSheet.create({
   infoValue: {
     fontSize: 13,
     fontWeight: '600',
-    color: '#1a2035',
+    color: '#1d0f06',
   },
   actionCardsRow: {
     flexDirection: 'row',
@@ -147,7 +147,7 @@ const styles = StyleSheet.create({
   actionCardTitle: {
     fontSize: 13,
     fontWeight: '700',
-    color: '#1a2035',
+    color: '#1d0f06',
     marginBottom: 2,
   },
   actionCardSub: {
@@ -158,7 +158,7 @@ const styles = StyleSheet.create({
   sectionHeader: {
     fontSize: 16,
     fontWeight: '700',
-    color: '#1a2035',
+    color: '#1d0f06',
     marginBottom: -2,
   },
   helpCard: {
@@ -184,27 +184,27 @@ const styles = StyleSheet.create({
   helpCardText: {
     fontSize: 15,
     fontWeight: '600',
-    color: '#1a2035',
+    color: '#1d0f06',
   },
   chevronCircle: {
     width: 40,
     height: 40,
     borderRadius: 20,
     borderWidth: 1.5,
-    borderColor: '#1a2035',
+    borderColor: '#1d0f06',
     alignItems: 'center',
     justifyContent: 'center',
   },
   logoutBtn: {
     borderWidth: 1.5,
-    borderColor: '#1a2035',
+    borderColor: '#1d0f06',
     borderRadius: 50,
     paddingVertical: 16,
     alignItems: 'center',
     marginTop: 4,
   },
   logoutBtnText: {
-    color: '#1a2035',
+    color: '#1d0f06',
     fontSize: 15,
     fontWeight: '700',
   },

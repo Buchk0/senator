@@ -12,6 +12,7 @@ import { HotelInfo } from '@/components/hotel/hotel-info';
 import { HotelPrices } from '@/components/hotel/hotel-prices';
 import { HotelGuests } from '@/components/hotel/hotel-guests';
 import { HotelPromotions } from '@/components/hotel/hotel-promotions';
+import { HotelAwards } from '@/components/hotel/hotel-awards';
 import { useContactActions } from '@/hooks/use-contact-actions';
 
 const ROOMS = [
@@ -22,9 +23,10 @@ const ROOMS = [
 
 const TABS = ['info', 'prices', 'promotions'] as const;
 type HotelTabId = (typeof TABS)[number];
-type HotelSection = HotelTabId | 'guests';
+type HotelSection = HotelTabId | 'guests' | 'awards';
 
-const NAVY = '#1a2035';
+const NAVY = '#1d0f06';
+const DARK_BROWN = '#1d0f06';
 
 export default function HotelTab() {
   const insets = useSafeAreaInsets();
@@ -71,6 +73,8 @@ export default function HotelTab() {
           <HotelPromotions />
         ) : activeTab === 'guests' ? (
           <HotelGuests />
+        ) : activeTab === 'awards' ? (
+          <HotelAwards />
         ) : (
         <View style={styles.list}>
           {ROOMS.map((room) => (
@@ -100,7 +104,7 @@ export default function HotelTab() {
         </View>
         )}
 
-        {activeTab !== 'guests' && activeTab !== 'promotions' && (
+        {activeTab !== 'guests' && activeTab !== 'awards' && activeTab !== 'promotions' && (
         <>
         <TouchableOpacity
           style={[styles.wideButton, styles.wideButtonDark]}
@@ -116,7 +120,7 @@ export default function HotelTab() {
         <TouchableOpacity
           style={[styles.wideButton, styles.wideButtonLight]}
           activeOpacity={0.85}
-          onPress={() => setActiveTab('info')}
+          onPress={() => setActiveTab('awards')}
         >
           <Image source={require('@/assets/images/hotel/icon-award.svg')} style={styles.awardIcon} contentFit="contain" />
           <Text style={styles.wideButtonLabel}>{t('hotel.awards')}</Text>
@@ -228,13 +232,14 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   wideButton: {
-    height: 48,
-    borderRadius: 10,
+    // Lower than the room cards (110): 94, then another 10% → 85; same corners
+    height: 85,
+    borderRadius: 20,
     borderWidth: 1,
     flexDirection: 'row',
     alignItems: 'center',
-    gap: 10,
-    paddingHorizontal: 14,
+    gap: 12,
+    paddingHorizontal: 20,
     marginTop: 16,
   },
   starIcon: {
@@ -247,8 +252,8 @@ const styles = StyleSheet.create({
     marginHorizontal: 4,
   },
   wideButtonDark: {
-    backgroundColor: NAVY,
-    borderColor: NAVY,
+    backgroundColor: DARK_BROWN,
+    borderColor: DARK_BROWN,
   },
   wideButtonLight: {
     backgroundColor: '#f0f0f0',

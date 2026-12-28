@@ -21,7 +21,7 @@ import { useContactActions } from '@/hooks/use-contact-actions';
 
 const { width: SCREEN_WIDTH } = Dimensions.get('window');
 
-const NAV_DARK = '#1a2035';
+const NAV_DARK = '#1d0f06';
 
 const PHOTO_GAP = 8;
 const PHOTO_H_PAD = 16;
@@ -335,7 +335,7 @@ const styles = StyleSheet.create({
         backgroundColor: BrandColors.white,
         borderRadius: 6,
         borderWidth: 1,
-        borderColor: 'rgba(11,27,46,0.08)',
+        borderColor: 'rgba(29,15,6,0.08)',
         paddingHorizontal: 10,
         shadowColor: BrandColors.navy,
         shadowOffset: { width: 0, height: 1 },

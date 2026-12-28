@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     gap: 12,
     paddingHorizontal: 20,
-    marginTop: 24,
+    marginTop: 16,
   },
   buttonOuter: {
     flex: 1,

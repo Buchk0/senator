@@ -108,7 +108,7 @@ const styles = StyleSheet.create({
         backgroundColor: 'rgba(0,0,0,0.6)',
     },
     modalSheet: {
-        backgroundColor: '#1a2035',
+        backgroundColor: '#1d0f06',
         borderTopLeftRadius: 20,
         borderTopRightRadius: 20,
         maxHeight: '70%',

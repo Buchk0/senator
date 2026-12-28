@@ -30,7 +30,7 @@ const EXTRA_PRICES: PriceRow[] = [
 ];
 
 const BORDER_COLOR = 'rgba(198, 156, 109, 0.5)';
-const NAVY = '#1a2035';
+const NAVY = '#1d0f06';
 
 function PriceTable({ rows }: { rows: PriceRow[] }) {
   const { t } = useTranslation();

@@ -22,7 +22,7 @@ const ROWS: PriceRow[] = [
   { id: 'supplies', nameKey: 'supplies', times: [], prices: [] },
 ];
 
-const NAVY = '#1a2035';
+const NAVY = '#1d0f06';
 
 export function ConferencePrices() {
   const { t } = useTranslation();

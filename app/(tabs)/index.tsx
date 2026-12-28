@@ -6,6 +6,7 @@ import { Header } from '@/components/home/header';
 import { HeroText } from '@/components/home/hero-text';
 import { ActionButtons } from '@/components/home/action-buttons';
 import { QuickAccess, QuickAccessItem } from '@/components/home/quick-access';
+import { HomePosters } from '@/components/home/home-posters';
 import { useLanguage } from '@/hooks/use-language';
 import { useContactActions } from '@/hooks/use-contact-actions';
 import { BrandColors } from '@/constants/theme';
@@ -57,7 +58,7 @@ export default function HomeScreen() {
             primary={{ label: t('home.btn_contact'), onPress: () => showContactAlert(t('home.btn_contact')) }}
             secondary={{ label: t('home.btn_directions'), onPress: () => Linking.openURL('https://maps.app.goo.gl/kRDshYUDDvmSryyX6?g_st=ic') }}
           />
-          <QuickAccess items={quickAccessItems} wideItems={wideItems} />
+          <QuickAccess items={quickAccessItems} wideItems={wideItems} belowWide={<HomePosters />} />
         </ImageBackground>
       </ScrollView>
     </View>

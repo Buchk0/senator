@@ -19,7 +19,7 @@ export function HeroText({ title, subtitle }: HeroTextProps) {
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 24,
-    marginTop: 28,
+    marginTop: 12,
     alignItems: 'center',
   },
   title: {

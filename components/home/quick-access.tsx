@@ -1,4 +1,4 @@
-import { ComponentProps } from 'react';
+import { ComponentProps, ReactNode } from 'react';
 import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import { Text } from '@/components/ui/text';
 import { BlurView } from 'expo-blur';
@@ -21,6 +21,8 @@ export interface QuickAccessProps {
   items: QuickAccessItem[];
   /** Wide buttons (icon on the left) shown in a row under the grid */
   wideItems?: QuickAccessItem[];
+  /** Shown under the wide buttons (e.g. holiday posters) */
+  belowWide?: ReactNode;
 }
 
 const COLUMNS = 3;
@@ -41,7 +43,7 @@ function ItemIcon({ item, size }: { item: QuickAccessItem; size: number }) {
   return <MaterialIcons name={item.iconName} size={size} color={BrandColors.white} />;
 }
 
-export function QuickAccess({ items, wideItems = [] }: QuickAccessProps) {
+export function QuickAccess({ items, wideItems = [], belowWide }: QuickAccessProps) {
   const rows: QuickAccessItem[][] = [];
   for (let i = 0; i < items.length; i += COLUMNS) {
     rows.push(items.slice(i, i + COLUMNS));
@@ -85,6 +87,8 @@ export function QuickAccess({ items, wideItems = [] }: QuickAccessProps) {
           ))}
         </View>
       )}
+
+      {belowWide && <View style={styles.belowWide}>{belowWide}</View>}
     </View>
   );
 }
@@ -100,7 +104,7 @@ const tileBase = {
 const styles = StyleSheet.create({
   container: {
     paddingHorizontal: 20,
-    marginTop: 24,
+    marginTop: 14,
     gap: 12,
   },
   row: {
@@ -121,7 +125,12 @@ const styles = StyleSheet.create({
     gap: 8,
   },
   wideRow: {
-    marginTop: 20,
+    // Same spacing as between grid rows (container gap)
+    marginTop: 0,
+  },
+  belowWide: {
+    // Only the container gap (12) between the wide buttons and the posters
+    marginTop: 0,
   },
   wideTile: {
     ...tileBase,

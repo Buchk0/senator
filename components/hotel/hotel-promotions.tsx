@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { View, TouchableOpacity, StyleSheet, Image as RNImage } from 'react-native';
+import { View, TouchableOpacity, StyleSheet } from 'react-native';
 import ImageViewing from 'react-native-image-viewing';
+import { resolveAssetUri } from '@/utils/resolve-asset-uri';
 import { ImageViewerHeader } from '@/components/image-viewer-header';
 import { Text } from '@/components/ui/text';
 import { Image, ImageSource } from 'expo-image';
@@ -69,7 +70,7 @@ const ROMANCE_PHOTOS = [
   require('@/assets/images/hotel/romance/12.jpg'),
   require('@/assets/images/hotel/romance/13.jpg'),
 ];
-const ROMANCE_PHOTOS_FOR_VIEWER = ROMANCE_PHOTOS.map((src) => RNImage.resolveAssetSource(src));
+const ROMANCE_PHOTOS_FOR_VIEWER = ROMANCE_PHOTOS.map((src) => ({ uri: resolveAssetUri(src) }));
 const PHOTO_GAP = 8;
 
 /** 3-column grid of romance photos; tap opens the fullscreen viewer. */

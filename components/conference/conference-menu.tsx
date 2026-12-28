@@ -9,7 +9,7 @@ import {
   useConferenceMenu,
 } from '@/hooks/use-conference-menu';
 
-const NAVY = '#1a2035';
+const NAVY = '#1d0f06';
 const BORDER_COLOR = 'rgba(198, 156, 109, 0.5)';
 const PRICE_BG = '#f5ecdc';
 const PLACEHOLDER_BG = '#ececec';

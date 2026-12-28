@@ -150,7 +150,7 @@ const styles = StyleSheet.create({
     gap: 12,
   },
   btnDark: {
-    backgroundColor: '#1a2035',
+    backgroundColor: '#1d0f06',
     borderColor: BrandColors.gold,
   },
   btnText: {

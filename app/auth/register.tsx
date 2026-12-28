@@ -144,7 +144,7 @@ export default function Reg() {
                                             maximumDate={new Date()}
                                             onChange={(_, date) => { if (date) setBirthDate(date); }}
                                             style={{ width: '100%' }}
-                                            textColor="#1a2035"
+                                            textColor="#1d0f06"
                                             locale={locale}
                                         />
                                     </View>
@@ -370,7 +370,7 @@ const styles = StyleSheet.create({
         paddingVertical: 12,
     },
     doneBtnText: {
-        color: '#1a2035',
+        color: '#1d0f06',
         fontSize: 16,
         fontWeight: '700',
     },
