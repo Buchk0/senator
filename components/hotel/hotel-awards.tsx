@@ -8,14 +8,29 @@ import { ImageViewerHeader } from '@/components/image-viewer-header';
 import { BrandColors } from '@/constants/theme';
 import { resolveAssetUri } from '@/utils/resolve-asset-uri';
 
-// 2GIS 2017, "Звезда качества" 2018, "Народное признание" 2019
+// Booking.com and Kazakh Tourism alternate: Booking 2027, KT Senator Hotel 2026,
+// Booking 2026, KT Senator, Booking 2025, KT Senator restaurant, Booking 2024, KT Balkon;
+// then Лидер отрасли 2020, Лучшее предприятие 2020, Народное признание 2019, 2018,
+// Звезда качества 2018, ekaraganda 2017, 2GIS 2017
 const AWARDS = [
   require('@/assets/images/hotel/awards/1.jpg'),
   require('@/assets/images/hotel/awards/2.jpg'),
   require('@/assets/images/hotel/awards/3.jpg'),
+  require('@/assets/images/hotel/awards/4.jpg'),
+  require('@/assets/images/hotel/awards/5.jpg'),
+  require('@/assets/images/hotel/awards/6.jpg'),
+  require('@/assets/images/hotel/awards/7.jpg'),
+  require('@/assets/images/hotel/awards/8.jpg'),
+  require('@/assets/images/hotel/awards/9.jpg'),
+  require('@/assets/images/hotel/awards/10.jpg'),
+  require('@/assets/images/hotel/awards/11.jpg'),
+  require('@/assets/images/hotel/awards/12.jpg'),
+  require('@/assets/images/hotel/awards/13.jpg'),
+  require('@/assets/images/hotel/awards/14.jpg'),
+  require('@/assets/images/hotel/awards/15.jpg'),
 ];
 const AWARDS_FOR_VIEWER = AWARDS.map((src) => ({ uri: resolveAssetUri(src) ?? '' }));
-// Certificates are A4 portrait
+// Thumbnail box is A4 portrait; the two landscape plaques are shown whole (contain)
 const AWARD_ASPECT = 1600 / 1131;
 const GAP = 8;
 
@@ -47,7 +62,7 @@ export function HotelAwards() {
               <Image
                 source={src}
                 style={{ width: thumbWidth, height: thumbHeight }}
-                contentFit="cover"
+                contentFit="contain"
                 cachePolicy="memory-disk"
               />
             </TouchableOpacity>
@@ -73,12 +88,14 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
+    flexWrap: 'wrap',
     gap: GAP,
   },
   thumb: {
     borderRadius: 12,
     borderWidth: 1,
     borderColor: 'rgba(198, 156, 109, 0.5)',
+    backgroundColor: '#f5f1ea',
     overflow: 'hidden',
   },
 });
