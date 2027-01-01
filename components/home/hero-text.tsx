@@ -4,14 +4,15 @@ import { BrandColors } from '@/constants/theme';
 
 export interface HeroTextProps {
   title: string;
-  subtitle: string;
+  /** Optional line under the title; hidden when omitted */
+  subtitle?: string;
 }
 
 export function HeroText({ title, subtitle }: HeroTextProps) {
   return (
     <View style={styles.container}>
       <Text style={styles.title}>{title}</Text>
-      <Text style={styles.subtitle}>{subtitle}</Text>
+      {!!subtitle && <Text style={styles.subtitle}>{subtitle}</Text>}
     </View>
   );
 }

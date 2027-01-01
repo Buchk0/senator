@@ -52,7 +52,6 @@ export default function HomeScreen() {
           />
           <HeroText
             title={t('home.hero_title')}
-            subtitle={t('home.hero_subtitle')}
           />
           <ActionButtons
             primary={{ label: t('home.btn_contact'), onPress: () => showContactAlert(t('home.btn_contact')) }}
